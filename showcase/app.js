@@ -197,32 +197,46 @@ var tape=document.getElementById("tape");if(!RM){tape.innerHTML+=tape.innerHTML;
   if(!root)return;
   var panel=root.querySelector(".listen-panel");
   var closer=root.querySelector(".listen-x");
-  var lastFocus=null;
+  var lastFocus=null, lockY=0;
   function songs(){return root.querySelectorAll(".listen-song")}
   function openListen(id){
     lastFocus=document.activeElement;
+    lockY=window.scrollY||window.pageYOffset||0;
     root.hidden=false;
+    document.documentElement.classList.add("listen-open");
     document.body.classList.add("listen-open");
+    document.body.style.top="-"+lockY+"px";
     songs().forEach(function(el){el.classList.toggle("is-on",!!id && el.id==="song-"+id)});
     if(id){
       var el=document.getElementById("song-"+id);
-      if(el) setTimeout(function(){el.scrollIntoView({block:"center",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})},30);
+      if(el) requestAnimationFrame(function(){
+        var bar=root.querySelector(".listen-bar");
+        var pad=(bar?bar.getBoundingClientRect().height:0)+8;
+        var y=el.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - pad;
+        panel.scrollTop=Math.max(0,y);
+      });
     }else{
       panel.scrollTop=0;
     }
-    (closer||panel).focus();
+    (closer||panel).focus({preventScroll:true});
   }
   function closeListen(){
     if(root.hidden)return;
     root.hidden=true;
+    document.documentElement.classList.remove("listen-open");
     document.body.classList.remove("listen-open");
+    document.body.style.top="";
+    window.scrollTo(0, lockY);
+    requestAnimationFrame(function(){ window.scrollTo(0, lockY); });
     if(location.hash==="#listen") history.replaceState(null,"",location.pathname+location.search);
-    if(lastFocus && lastFocus.focus) lastFocus.focus();
+    if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
   }
   document.querySelectorAll("[data-listen]").forEach(function(el){
+    el.addEventListener("pointerdown",function(){ lockY=window.scrollY||window.pageYOffset||0; }, {passive:true});
     el.addEventListener("click",function(e){
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
       e.preventDefault();
+      e.stopPropagation();
       openListen(el.getAttribute("data-song")||"");
       if(history.replaceState) history.replaceState(null,"","#listen");
     });
