@@ -190,3 +190,55 @@ if(RM){setTimeout(function(){lives.forEach(function(l){l.draw(l.C,2400)})},50)}e
 /* listing tape auto scroll */
 var tape=document.getElementById("tape");if(!RM){tape.innerHTML+=tape.innerHTML;[].slice.call(tape.children,tape.children.length/2).forEach(function(li){li.setAttribute("aria-hidden","true");li.querySelector("a").tabIndex=-1});var ty=0,hover=false;tape.addEventListener("mouseenter",function(){hover=true});tape.addEventListener("mouseleave",function(){hover=false});(function tl(){if(visible&&!hover){ty+=.25;var half=tape.scrollHeight/2;if(ty>=half)ty-=half;tape.style.transform="translateY("+(-ty)+"px)"}requestAnimationFrame(tl)})()}
 })();
+
+/* Listen modal */
+(function(){
+  var root=document.getElementById("listen");
+  if(!root)return;
+  var panel=root.querySelector(".listen-panel");
+  var closer=root.querySelector(".listen-x");
+  var lastFocus=null;
+  function songs(){return root.querySelectorAll(".listen-song")}
+  function openListen(id){
+    lastFocus=document.activeElement;
+    root.hidden=false;
+    document.body.classList.add("listen-open");
+    songs().forEach(function(el){el.classList.toggle("is-on",!!id && el.id==="song-"+id)});
+    if(id){
+      var el=document.getElementById("song-"+id);
+      if(el) setTimeout(function(){el.scrollIntoView({block:"center",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})},30);
+    }else{
+      panel.scrollTop=0;
+    }
+    (closer||panel).focus();
+  }
+  function closeListen(){
+    if(root.hidden)return;
+    root.hidden=true;
+    document.body.classList.remove("listen-open");
+    if(location.hash==="#listen") history.replaceState(null,"",location.pathname+location.search);
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll("[data-listen]").forEach(function(el){
+    el.addEventListener("click",function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+      e.preventDefault();
+      openListen(el.getAttribute("data-song")||"");
+      if(history.replaceState) history.replaceState(null,"","#listen");
+    });
+  });
+  root.querySelectorAll("[data-close]").forEach(function(el){
+    el.addEventListener("click",function(e){e.preventDefault();closeListen()});
+  });
+  document.addEventListener("keydown",function(e){
+    if(root.hidden)return;
+    if(e.key==="Escape"){e.preventDefault();closeListen();return}
+    if(e.key!=="Tab")return;
+    var f=[].filter.call(panel.querySelectorAll('a,button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'),function(n){return !n.disabled && n.offsetParent!==null});
+    if(!f.length)return;
+    var first=f[0],last=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus()}
+  });
+  if(location.hash==="#listen") openListen();
+})();
