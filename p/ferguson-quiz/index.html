@@ -53,11 +53,11 @@ main{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
 .card h3{font:500 15px/1.35 var(--sans);color:var(--tx2);margin:0 0 10px}
 .card p{margin:0;font-size:19px;line-height:1.35;font-weight:600;color:var(--tx)}
 .card p span{display:block;font-weight:400;font-size:14px;color:var(--tx2);margin-top:8px;line-height:1.45}
-.ag{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.ac{border:1px solid var(--line);background:var(--panel);padding:20px 18px;position:relative}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ac{border:1px solid var(--line);background:var(--panel);padding:20px 18px 22px;position:relative}
 .ac:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--cy);box-shadow:0 0 10px var(--cy)}
 .ac small{display:block;font:600 10px/1 var(--mono);letter-spacing:.16em;color:var(--cy);margin-bottom:12px;text-transform:uppercase}
-.ac p{margin:0;font-size:15px;line-height:1.5;color:var(--tx2)}
+.ac p{margin:0;font-size:16px;line-height:1.5;color:var(--tx2)}
 .ac p strong{color:var(--tx);font-weight:600}
 .ac.wd{grid-column:1/-1}.ac.wd p{max-width:52em}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
@@ -83,7 +83,7 @@ footer b{color:var(--tx2);font-weight:500;letter-spacing:.14em}
 .lc .addr{font:400 14px/1.5 var(--mono);color:var(--tx2);margin:0}
 .loctag{font-size:16px;color:var(--tx2);margin:-8px 0 22px}
 @media (max-width:900px){.locs{grid-template-columns:1fr}}
-@media (max-width:900px){.grid6{grid-template-columns:repeat(2,1fr)}.ag{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.grid6{grid-template-columns:repeat(2,1fr)}.ag{grid-template-columns:1fr}}
 @media (max-width:560px){.grid6,.ag{grid-template-columns:1fr}.top .prog{display:none}.hero{padding-top:24px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1!important;transform:none!important}}
 </style>
@@ -106,7 +106,7 @@ footer b{color:var(--tx2);font-weight:500;letter-spacing:.14em}
       Your browser can't play this video. The answers are written out below.
     </video>
   </div>
-  <p class="vnote">About 67 seconds. Silent, with on-screen text. The same answers are written below.</p>
+  <p class="vnote">About 70 seconds. Silent, with on-screen text. The same answers are written below.</p>
 </section>
 
 <section class="sec" aria-labelledby="ts">
@@ -124,11 +124,15 @@ footer b{color:var(--tx2);font-weight:500;letter-spacing:.14em}
 <section class="sec" aria-labelledby="ta">
   <h2 id="ta" class="rv">About Ferguson</h2>
   <div class="ag">
-    <div class="ac rv"><small>Roots</small><p>A hometown, family-owned group that grew on Norman's famous <strong>Mile of Cars</strong>.</p></div>
-    <div class="ac rv"><small>Best Price Upfront</small><p>A Best Price Upfront store since <strong>2017</strong>: one fair, upfront price for every customer, with no stressful negotiating.</p></div>
-    <div class="ac rv"><small>Service and parts</small><p><strong>Three service centers</strong> in Broken Arrow with factory-trained technicians. Its parts operation is the largest wholesale parts distributor in the region.</p></div>
-    <div class="ac rv"><small>Awards</small><p>Kia President's Club, Dealer of the Year for Buick and GMC, Subaru's Love Promise Customer Commitment Award, and named a top dealership to work for in the country.</p></div>
-    <div class="ac wd rv"><small>Community</small><p>Supports <strong>Hope Is Alive</strong> recovery homes and the <strong>Underdogs</strong> segment that helps rescue abandoned and injured animals. Team members adopt a cause, with paid volunteer time.</p></div>
+    <div class="ac rv"><small>Family</small><p>Part of the <strong>Greater Ferguson Family of Dealerships</strong>, with locations in Oklahoma and Colorado.</p></div>
+    <div class="ac rv"><small>Roots</small><p>A hometown, family-owned group that grew on Norman's famous <strong>mile of cars</strong>.</p></div>
+    <div class="ac rv"><small>1988 to 1990</small><p>Jerry Ferguson opened Ferguson Pontiac GMC in Tulsa in <strong>1988</strong>, then moved from Tulsa to Broken Arrow in <strong>1990</strong>.</p></div>
+    <div class="ac rv"><small>1996</small><p>The <strong>Buick</strong> franchise was added in 1996.</p></div>
+    <div class="ac rv"><small>Superstore</small><p>The Ferguson Superstore was created as a <strong>one-stop shop</strong> for used cars from any automaker.</p></div>
+    <div class="ac rv"><small>Certified Pre-Owned</small><p>The dealerships also sell <strong>certified pre-owned</strong> vehicles.</p></div>
+    <div class="ac rv"><small>Pricing</small><p><strong>Upfront, one-price</strong> pricing, with no stressful negotiations.</p></div>
+    <div class="ac rv"><small>Financing</small><p>Financing is available for people from <strong>all types of backgrounds</strong>.</p></div>
+    <div class="ac rv"><small>Service</small><p><strong>Three service centers</strong> in Broken Arrow, with factory-trained technicians.</p></div>
   </div>
 </section>
 
