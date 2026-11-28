@@ -28,401 +28,122 @@ body{margin:0;font:400 16px/1.55 var(--sans);overflow-x:hidden;min-height:100vh}
 .mark{width:26px;height:26px;color:var(--cy);filter:drop-shadow(0 0 6px rgba(34,211,238,.6))}
 .top .prog{font:500 11px/1 var(--mono);color:var(--tx3);letter-spacing:.1em;white-space:nowrap}
 .top .prog b{color:var(--cy);font-weight:600}
-.bar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--cy);box-shadow:0 0 10px var(--cy);transform:scaleX(0);transform-origin:0 50%}
+
 main{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
 .kicker{font-size:12px;color:var(--cy);letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px}
 .kicker i{color:var(--tx3);font-style:normal;margin:0 6px}
 
-/* hero */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;min-height:calc(100svh - 52px);padding:32px 0}
-.hero h1{font:700 clamp(40px,6.2vw,84px)/.98 var(--sans);letter-spacing:-.035em;margin:0 0 22px}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
-.hero h1 .ln>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.ready .hero h1 .ln>span{transform:none}
-.hero h1 .ln:nth-child(2)>span{transition-delay:.12s}.hero h1 .ln:nth-child(3)>span{transition-delay:.24s}
-.hero h1 .dim{color:var(--cy)}
-.sub{font-size:clamp(17px,1.7vw,22px);color:var(--tx2);margin:0 0 28px;max-width:30em}
+
+.hero{text-align:center;padding:40px 0 28px}
+.hero h1{font:700 clamp(32px,5vw,64px)/1.02 var(--sans);letter-spacing:-.035em;margin:0 0 14px}
+.hero h1 span{color:var(--cy)}
+.sub{font-size:clamp(16px,1.6vw,21px);color:var(--tx2);margin:0 0 28px}
 .sub b{color:var(--tx);font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);padding:9px 11px;border:1px solid var(--line2);border-left:2px solid var(--cy);background:rgba(4,10,12,.8)}
-.hero .fade{opacity:0;transform:translateY(14px);transition:opacity .8s .5s,transform .8s .5s}
-.ready .hero .fade{opacity:1;transform:none}
-.stage{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:center}
-#orbit{position:absolute;inset:0;width:100%;height:100%}
-.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 clamp(13px,1.3vw,17px)/1 var(--mono);letter-spacing:.3em;padding:12px 12px 12px 17px;border:1px solid var(--cy);background:rgba(4,14,17,.88);color:var(--cy);box-shadow:0 0 36px rgba(34,211,238,.5),0 0 80px rgba(34,211,238,.2);animation:cp 4.5s ease-in-out infinite}
-@keyframes cp{50%{box-shadow:0 0 48px rgba(34,211,238,.8),0 0 110px rgba(34,211,238,.28)}}
-.qtag{position:absolute;font:700 12px/1.1 var(--mono);color:var(--tx);padding:6px 9px;border:1px solid var(--line2);border-left:2px solid var(--cy);background:rgba(4,10,12,.88);white-space:nowrap;opacity:0;transform:scale(.9);transition:opacity .6s,transform .6s;animation:fl 7s ease-in-out infinite}
-.qtag b{display:block;font-size:9px;color:var(--cy);letter-spacing:.14em;margin-bottom:3px}
-.ready .qtag{opacity:1;transform:none}
-@keyframes fl{50%{translate:0 -6px}}
-.cue{display:inline-block;margin-top:26px;font-size:12px;color:var(--tx3);letter-spacing:.14em;text-decoration:none;text-transform:uppercase}
-
-/* sections */
-.q{position:relative;padding:64px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.qnum{font:600 12px/1 var(--mono);color:var(--cy);letter-spacing:.16em;margin:0 0 16px}
-.qnum span{color:var(--tx3)}
-.q h2{font:600 clamp(26px,3.4vw,44px)/1.08 var(--sans);letter-spacing:-.025em;margin:0 0 18px}
-.ans{font-size:clamp(17px,1.5vw,20px);color:var(--tx2);margin:0;max-width:32em}
-.ans strong{color:var(--tx);font-weight:600}
-.ans em{font-style:normal;color:var(--cy2)}
-.panel{position:relative;border:1px solid var(--line);background:var(--panel);padding:clamp(20px,3vw,36px);min-width:0}
-.panel:before,.panel:after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--cy);filter:drop-shadow(0 0 5px rgba(34,211,238,.7))}
-.panel:before{left:-1px;top:-1px;border-right:0;border-bottom:0}.panel:after{right:-1px;bottom:-1px;border-left:0;border-top:0}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.on{opacity:1;transform:none}
-.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}
-
-/* q1 timeline */
-.yr{font:700 clamp(56px,9vw,110px)/1 var(--mono);color:var(--cy);letter-spacing:-.04em;text-shadow:0 0 28px rgba(34,211,238,.55);margin:0 0 6px;font-variant-numeric:tabular-nums}
-.yrl{font-size:12px;color:var(--tx3);letter-spacing:.14em;text-transform:uppercase;margin:0 0 26px;min-height:1.4em}
-.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.tl:before{content:"";position:absolute;left:6px;right:6px;top:6px;height:2px;background:var(--line)}
-.tl .fill{position:absolute;left:6px;top:6px;height:2px;width:calc(100% - 12px);background:var(--cy);box-shadow:0 0 10px var(--cy);transform:scaleX(0);transform-origin:0 50%}
-.tn{position:relative;padding-top:26px;opacity:.35;transition:opacity .5s}
-.tn:before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;border:2px solid var(--line2);background:var(--bg);transition:all .5s}
-.tn.hit{opacity:1}.tn.hit:before{border-color:var(--cy);background:var(--cy);box-shadow:0 0 14px var(--cy)}
-.tn b{display:block;font:700 18px/1 var(--mono);color:var(--tx);margin-bottom:6px}
-.tn span{font-size:13px;line-height:1.35;color:var(--tx2);display:block}
-
-/* q2 chain */
-.chain{display:flex;flex-direction:column;gap:0}
-.cn{position:relative;padding:14px 16px;border:1px solid var(--line2);border-left:2px solid var(--cy);background:rgba(4,10,12,.88);opacity:0;transform:translateX(-14px);transition:all .7s cubic-bezier(.2,.8,.2,1)}
-.cn small{display:block;font:500 10px/1 var(--mono);letter-spacing:.14em;color:var(--cy);margin-bottom:7px}
-.cn b{font:600 clamp(18px,2.2vw,24px)/1.15 var(--sans);display:block}
-.cn span{font-size:14px;color:var(--tx2)}
-.cl{position:relative;width:2px;height:34px;margin-left:28px;background:var(--line)}
-.cl:after{content:"";position:absolute;inset:0;background:var(--cy);box-shadow:0 0 10px var(--cy);transform:scaleY(0);transform-origin:50% 0;transition:transform .6s}
-.cl:before{content:"";position:absolute;left:-2px;top:0;width:6px;height:6px;border-radius:50%;background:var(--cy2);box-shadow:0 0 10px var(--cy);animation:pk 1.8s linear infinite;opacity:0}
-.go .cn,.go.chain .cn{opacity:1;transform:none}
-.go .cl:after{transform:scaleY(1)}.go .cl:before{opacity:1}
-@keyframes pk{from{top:0}to{top:100%}}
-
-/* q3 badges */
-.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.bd{font:700 clamp(22px,3vw,34px)/1 var(--sans);letter-spacing:-.02em;padding:26px 20px;border:1px solid var(--line2);background:rgba(4,10,12,.88);position:relative;overflow:hidden;opacity:0;transform:scale(.92);transition:all .6s cubic-bezier(.2,.8,.2,1)}
-.bd small{display:block;font:500 10px/1 var(--mono);letter-spacing:.16em;color:var(--cy);margin-bottom:12px}
-.bd:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--cy);box-shadow:0 0 12px var(--cy);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s .3s}
-.go .bd{opacity:1;transform:none}.go .bd:after{transform:scaleX(1)}
-.bd.wide{grid-column:1/-1;border-style:dashed}
-.bd.wide span{display:block;font:400 15px/1.4 var(--sans);color:var(--tx2);margin-top:8px;letter-spacing:0}
-
-/* q4 */
-.name{font:700 clamp(36px,5vw,68px)/1.02 var(--sans);letter-spacing:-.04em;margin:0}
-.name .w{display:inline-block;white-space:nowrap}.name .w span{display:inline-block;opacity:0;transform:translateY(40%);transition:all .6s cubic-bezier(.2,.8,.2,1)}
-.go .name span{opacity:1;transform:none}
-.role{margin-top:14px;font-size:12px;letter-spacing:.2em;color:var(--cy);text-transform:uppercase;display:flex;align-items:center;gap:12px}
-.role:before{content:"";height:1px;width:0;background:var(--cy);box-shadow:0 0 8px var(--cy);transition:width 1s .6s}
-.go .role:before{width:56px}
-
-/* q5 */
-.cpo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
-.cc{border:1px solid var(--line2);background:rgba(4,10,12,.88);padding:18px 8px 16px;opacity:0;transform:translateY(20px);transition:all .7s cubic-bezier(.2,.8,.2,1)}
-.cc b{display:block;font:700 clamp(48px,8vw,92px)/1 var(--mono);color:var(--cy);text-shadow:0 0 24px rgba(34,211,238,.55)}
-.cc span{display:block;margin-top:10px;font:600 clamp(12px,1.7vw,19px)/1.1 var(--sans);color:var(--tx)}
-.go .cc{opacity:1;transform:none}.go .cc:nth-child(2){transition-delay:.25s}.go .cc:nth-child(3){transition-delay:.5s}
-
-/* q6 */
-.big{font:700 clamp(54px,9vw,112px)/1 var(--mono);color:var(--cy);letter-spacing:-.04em;text-shadow:0 0 28px rgba(34,211,238,.55);font-variant-numeric:tabular-nums}
-.big small{font:500 clamp(14px,1.6vw,20px)/1 var(--mono);color:var(--tx2);letter-spacing:.1em;margin-left:8px;text-shadow:none}
-.veh{font-size:12px;letter-spacing:.14em;color:var(--tx3);text-transform:uppercase;margin:6px 0 24px}
-.meter{margin:0 0 14px}
-.meter div.l{display:flex;justify-content:space-between;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.1em;color:var(--tx2);text-transform:uppercase;margin-bottom:8px}
-.meter div.l b{color:var(--tx);font-weight:600;white-space:nowrap}
-.mb{height:10px;background:rgba(34,211,238,.08);border:1px solid var(--line)}
-.mb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,rgba(34,211,238,.4),var(--cy));box-shadow:0 0 14px rgba(34,211,238,.7);transform:scaleX(0);transform-origin:0 50%;transition:transform 2s cubic-bezier(.2,.8,.2,1)}
-.go .mb i{transform:scaleX(var(--w))}
-.spec{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-
-/* about */
-.about{padding:72px 0;border-top:1px solid var(--line)}
-.about h2{font:600 clamp(26px,3.4vw,44px)/1.08 var(--sans);letter-spacing:-.025em;margin:0 0 30px;max-width:16em}
+.vid{position:relative;max-width:1080px;margin:0 auto;border:1px solid var(--line2);background:#000;box-shadow:0 0 60px rgba(34,211,238,.18)}
+.vid:before,.vid:after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--cy);z-index:2;pointer-events:none;filter:drop-shadow(0 0 5px rgba(34,211,238,.7))}
+.vid:before{left:-2px;top:-2px;border-right:0;border-bottom:0}.vid:after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#05080a}
+.vnote{margin:12px 0 0;font:500 11px/1.4 var(--mono);letter-spacing:.12em;color:var(--tx3);text-transform:uppercase}
+.sec{padding:56px 0 8px}
+.sec h2{font:600 clamp(24px,3vw,36px)/1.1 var(--sans);letter-spacing:-.025em;margin:0 0 24px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{position:relative;border:1px solid var(--line);background:var(--panel);padding:20px 20px 22px}
+.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.card small{display:block;font:600 10px/1 var(--mono);letter-spacing:.16em;color:var(--cy);margin-bottom:10px}
+.card h3{font:500 15px/1.35 var(--sans);color:var(--tx2);margin:0 0 10px}
+.card p{margin:0;font-size:19px;line-height:1.35;font-weight:600;color:var(--tx)}
+.card p span{display:block;font-weight:400;font-size:14px;color:var(--tx2);margin-top:8px;line-height:1.45}
 .ag{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.ac{border:1px solid var(--line);background:var(--panel);padding:20px 18px;position:relative;opacity:0;transform:translateY(22px);transition:all .7s cubic-bezier(.2,.8,.2,1)}
-.ac:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--cy);box-shadow:0 0 10px var(--cy);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s .3s}
-.go .ac{opacity:1;transform:none}.go .ac:before{transform:scaleX(1)}
-.go .ac:nth-child(2),.go .ac:nth-child(2):before{transition-delay:.15s}.go .ac:nth-child(3),.go .ac:nth-child(3):before{transition-delay:.3s}.go .ac:nth-child(4),.go .ac:nth-child(4):before{transition-delay:.45s}.go .ac:nth-child(5),.go .ac:nth-child(5):before{transition-delay:.6s}
+.ac{border:1px solid var(--line);background:var(--panel);padding:20px 18px;position:relative}
+.ac:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--cy);box-shadow:0 0 10px var(--cy)}
 .ac small{display:block;font:600 10px/1 var(--mono);letter-spacing:.16em;color:var(--cy);margin-bottom:12px;text-transform:uppercase}
 .ac p{margin:0;font-size:15px;line-height:1.5;color:var(--tx2)}
 .ac p strong{color:var(--tx);font-weight:600}
 .ac.wd{grid-column:1/-1}.ac.wd p{max-width:52em}
-
-/* close */
-.close{padding:96px 0 64px;border-top:1px solid var(--line);text-align:center}
-.close p.t{font:600 clamp(26px,4vw,52px)/1.1 var(--sans);letter-spacing:-.03em;margin:0 auto 26px;max-width:18em}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rv.on{opacity:1;transform:none}
+.close{padding:72px 0 56px;text-align:center}
+.close p.t{font:600 clamp(24px,3.6vw,44px)/1.1 var(--sans);letter-spacing:-.03em;margin:0 auto 24px;max-width:18em}
 .close p.t span{color:var(--cy)}
-.sig{font:700 22px/1 var(--mono);letter-spacing:.3em;color:var(--cy);display:inline-block;padding:12px 8px 12px 18px;border:1px solid var(--cy);box-shadow:0 0 30px rgba(34,211,238,.4)}
-footer{max-width:calc(1180px - 2*var(--pad));width:calc(100% - 2*var(--pad));margin:0 auto;padding:22px 0 40px;border-top:1px solid var(--line);font:400 11px/1.7 var(--mono);color:var(--tx3);letter-spacing:.04em}
-footer{position:relative;z-index:1}footer b{color:var(--tx2);font-weight:500;letter-spacing:.14em}
-
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;min-height:0;padding-top:24px}
-  .stage{max-width:380px;order:-1}
-  .q{grid-template-columns:1fr;gap:26px;padding:48px 0}
-  .ag{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:560px){
-  .top .prog{display:none}
-  .tl{grid-template-columns:1fr;gap:0}
-  .tl:before{left:6px;right:auto;top:6px;bottom:20px;width:2px;height:auto}
-  .tl .fill{width:2px;height:calc(100% - 26px);transform:scaleY(0);transform-origin:50% 0}
-  .tn{padding:0 0 22px 32px}.tn:before{top:2px}
-  .tn b{display:inline-block;margin-right:10px;margin-bottom:0}.tn span{display:inline}
-  .badges{grid-template-columns:1fr}
-  .ag{grid-template-columns:1fr}
-  .qtag{font-size:10px;padding:5px 7px}
-  .cc b{font-size:clamp(40px,16vw,64px)}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-  .rv,.cn,.bd,.cc,.ac,.name span,.qtag,.hero .fade,.hero h1 .ln>span{opacity:1!important;transform:none!important}
-  .tl .fill,.bd:after,.ac:before,.cl:after{transform:none!important}
-  .mb i{transform:scaleX(var(--w))!important}
-  .tn{opacity:1}.tn:before{border-color:var(--cy);background:var(--cy)}
-  .role:before{width:56px}
-}
+.sig{font:700 20px/1 var(--mono);letter-spacing:.3em;color:var(--cy);display:inline-block;padding:12px 8px 12px 18px;border:1px solid var(--cy);box-shadow:0 0 30px rgba(34,211,238,.4)}
+footer{max-width:calc(1180px - 2*var(--pad));width:calc(100% - 2*var(--pad));margin:0 auto;padding:22px 0 40px;border-top:1px solid var(--line);font:400 11px/1.7 var(--mono);color:var(--tx3);letter-spacing:.04em;position:relative;z-index:1}
+footer b{color:var(--tx2);font-weight:500;letter-spacing:.14em}
+@media (max-width:900px){.grid6{grid-template-columns:repeat(2,1fr)}.ag{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid6,.ag{grid-template-columns:1fr}.top .prog{display:none}.hero{padding-top:24px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="vignette" aria-hidden="true"></div>
-
 <header class="top">
   <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4.2" fill="currentColor"/><ellipse cx="16" cy="16" rx="13" ry="5.2" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-28 16 16)"/></svg><span>NEON <i>//</i> QUIZ</span></div>
-  <div class="prog" aria-hidden="true">QUESTION <b id="pq">00</b> / 06</div>
-  <div class="bar" id="bar" aria-hidden="true"></div>
+  <div class="prog" aria-hidden="true">APPLICATION QUIZ / <b>6 ANSWERS</b></div>
 </header>
-
 <main id="main">
-
 <section class="hero" aria-labelledby="h1">
-  <div>
-    <p class="kicker mono fade">Application quiz <i>/</i> six questions</p>
-    <h1 id="h1"><span class="ln"><span>Ferguson</span></span><span class="ln"><span>Superstore</span></span><span class="ln dim"><span>Application Quiz</span></span></h1>
-    <p class="sub fade">Answered by <b>Neon</b>, Service Advisor candidate.</p>
-    <div class="chips fade" aria-hidden="true"><span class="chip">6 questions</span><span class="chip">6 answers</span><span class="chip">Sources listed below</span></div>
-    <a class="cue mono fade" href="#q1">Start with question 1 <span aria-hidden="true">↓</span></a>
+  <p class="kicker mono">Application quiz <i>/</i> explainer video</p>
+  <h1 id="h1">Ferguson Superstore <span>Application Quiz</span></h1>
+  <p class="sub">Answered by <b>Neon</b>, Service Advisor candidate.</p>
+  <div class="vid">
+    <video id="v" controls muted autoplay playsinline preload="auto" poster="poster.jpg" width="1280" height="720" aria-label="Explainer video: six quiz answers about Ferguson Superstore">
+      <source src="ferguson-quiz.mp4" type="video/mp4">
+      Your browser can't play this video. The answers are written out below.
+    </video>
   </div>
-  <div class="stage" aria-hidden="true">
-    <canvas id="orbit"></canvas>
-    <span class="core">FERGUSON</span>
-    <span class="qtag" style="left:6%;top:20%;animation-delay:-1s;transition-delay:.7s"><b>01</b>FOUNDED</span>
-    <span class="qtag" style="right:2%;top:14%;animation-delay:-3s;transition-delay:.85s"><b>02</b>FOUNDER</span>
-    <span class="qtag" style="right:0;top:52%;animation-delay:-5s;transition-delay:1s"><b>03</b>BRANDS</span>
-    <span class="qtag" style="right:12%;bottom:8%;animation-delay:-2s;transition-delay:1.15s"><b>04</b>GENERAL MANAGER</span>
-    <span class="qtag" style="left:4%;bottom:18%;animation-delay:-4s;transition-delay:1.3s"><b>05</b>CPO</span>
-    <span class="qtag" style="left:0;top:50%;animation-delay:-6s;transition-delay:1.45s"><b>06</b>TOWING</span>
+  <p class="vnote">About 55 seconds. Silent, with on-screen text. The same answers are written below.</p>
+</section>
+
+<section class="sec" aria-labelledby="ts">
+  <h2 id="ts" class="rv">The six answers</h2>
+  <div class="grid6">
+    <div class="card rv"><small>01 / 06</small><h3>When was Ferguson founded?</h3><p>November 15, 1974<span>In Norman, Oklahoma, with Pontiac and GMC franchises. Jerry Ferguson opened the Tulsa store in 1988, it moved to Broken Arrow in 1990, and the Buick franchise was added in 1996.</span></p></div>
+    <div class="card rv"><small>02 / 06</small><h3>Who founded the Ferguson dealerships?</h3><p>Tommy Ferguson<span>Jerry Ferguson opened Ferguson Pontiac GMC in Tulsa in 1988, which moved to Broken Arrow in 1990.</span></p></div>
+    <div class="card rv"><small>03 / 06</small><h3>Which manufacturer brands do we carry?</h3><p>Buick, GMC, Kia and Subaru<span>Plus pre-owned vehicles from all makes at the Ferguson Superstore.</span></p></div>
+    <div class="card rv"><small>04 / 06</small><h3>Who is the General Manager?</h3><p>Taylor Ferguson</p></div>
+    <div class="card rv"><small>05 / 06</small><h3>What does CPO stand for?</h3><p>Certified Pre-Owned</p></div>
+    <div class="card rv"><small>06 / 06</small><h3>Which new vehicle has the highest towing capacity?</h3><p>2026 GMC Sierra 3500HD<span>Up to 36,000 lbs when properly equipped (Duramax 6.6L Turbo-Diesel, Max Trailering Package, gooseneck hitch), and up to 20,000 lbs with a conventional ball hitch.</span></p></div>
   </div>
 </section>
 
-<section class="q" id="q1" data-q="1" aria-labelledby="t1">
-  <div class="rv">
-    <p class="qnum mono">01 <span>/ 06</span></p>
-    <h2 id="t1">When was Ferguson founded?</h2>
-    <p class="ans"><strong>November 15, 1974</strong>, in Norman, Oklahoma, with Pontiac and GMC franchises.</p>
-  </div>
-  <div class="panel rv d1" id="tlp">
-    <p class="yr" id="yr" aria-hidden="true">1974</p>
-    <p class="yrl mono" id="yrl" aria-hidden="true">Norman, Oklahoma</p>
-    <div class="tl" id="tl">
-      <div class="fill" id="tlf"></div>
-      <div class="tn"><b>1974</b><span>Founded in Norman, Oklahoma</span></div>
-      <div class="tn"><b>1988</b><span>Jerry Ferguson opens the Tulsa store</span></div>
-      <div class="tn"><b>1990</b><span>The move to Broken Arrow</span></div>
-      <div class="tn"><b>1996</b><span>Buick franchise added</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="q" id="q2" data-q="2" aria-labelledby="t2">
-  <div class="rv">
-    <p class="qnum mono">02 <span>/ 06</span></p>
-    <h2 id="t2">Who founded the Ferguson dealerships?</h2>
-    <p class="ans"><strong>Tommy Ferguson.</strong> Jerry Ferguson opened Ferguson Pontiac GMC in Tulsa in 1988, which moved to Broken Arrow in 1990.</p>
-  </div>
-  <div class="panel rv d1"><div class="chain" id="chain">
-    <div class="cn"><small>FOUNDER</small><b>Tommy Ferguson</b><span>Founded the Ferguson dealerships</span></div>
-    <div class="cl"></div>
-    <div class="cn" style="transition-delay:.35s"><small>1988 / TULSA</small><b>Jerry Ferguson</b><span>Opens Ferguson Pontiac GMC</span></div>
-    <div class="cl"></div>
-    <div class="cn" style="transition-delay:.7s"><small>1990 / BROKEN ARROW</small><b>The move</b><span>The Tulsa store relocates to Broken Arrow</span></div>
-  </div></div>
-</section>
-
-<section class="q" id="q3" data-q="3" aria-labelledby="t3">
-  <div class="rv">
-    <p class="qnum mono">03 <span>/ 06</span></p>
-    <h2 id="t3">Which manufacturer brands do we carry?</h2>
-    <p class="ans"><strong>Buick, GMC, Kia and Subaru</strong>, plus pre-owned vehicles from all makes at the Ferguson Superstore.</p>
-  </div>
-  <div class="panel rv d1"><div class="badges" id="badges">
-    <div class="bd"><small>BRAND</small>Buick</div>
-    <div class="bd" style="transition-delay:.12s"><small>BRAND</small>GMC</div>
-    <div class="bd" style="transition-delay:.24s"><small>BRAND</small>Kia</div>
-    <div class="bd" style="transition-delay:.36s"><small>BRAND</small>Subaru</div>
-    <div class="bd wide" style="transition-delay:.5s"><small>PRE-OWNED</small>All makes<span>At the Ferguson Superstore</span></div>
-  </div></div>
-</section>
-
-<section class="q" id="q4" data-q="4" aria-labelledby="t4">
-  <div class="rv">
-    <p class="qnum mono">04 <span>/ 06</span></p>
-    <h2 id="t4">Who is the General Manager?</h2>
-    <p class="ans"><strong>Taylor Ferguson.</strong></p>
-  </div>
-  <div class="panel rv d1" id="nm" aria-hidden="true">
-    <p class="name" id="nameEl"></p>
-    <div class="role mono">General Manager</div>
-  </div>
-</section>
-
-<section class="q" id="q5" data-q="5" aria-labelledby="t5">
-  <div class="rv">
-    <p class="qnum mono">05 <span>/ 06</span></p>
-    <h2 id="t5">What does CPO stand for?</h2>
-    <p class="ans"><strong>Certified Pre-Owned.</strong></p>
-  </div>
-  <div class="panel rv d1"><div class="cpo" id="cpo">
-    <div class="cc"><b>C</b><span>Certified</span></div>
-    <div class="cc"><b>P</b><span>Pre-</span></div>
-    <div class="cc"><b>O</b><span>Owned</span></div>
-  </div></div>
-</section>
-
-<section class="q" id="q6" data-q="6" aria-labelledby="t6">
-  <div class="rv">
-    <p class="qnum mono">06 <span>/ 06</span></p>
-    <h2 id="t6">Which new vehicle has the highest towing capacity?</h2>
-    <p class="ans">The <strong>2026 GMC Sierra 3500HD</strong>, up to <strong>36,000 lbs</strong> when properly equipped, and up to 20,000 lbs with a conventional ball hitch.</p>
-  </div>
-  <div class="panel rv d1" id="tow">
-    <div class="big"><span class="count" data-to="36000" id="cnt" aria-label="36,000">36,000</span><small>LBS</small></div>
-    <p class="veh mono">2026 GMC Sierra 3500HD</p>
-    <div class="meter"><div class="l"><span>Gooseneck hitch</span><b>36,000 lbs</b></div><div class="mb"><i style="--w:1"></i></div></div>
-    <div class="meter"><div class="l"><span>Conventional ball hitch</span><b>20,000 lbs</b></div><div class="mb"><i style="--w:.5556"></i></div></div>
-    <div class="spec"><span class="chip">Duramax 6.6L Turbo-Diesel</span><span class="chip">Max Trailering Package</span><span class="chip">Gooseneck hitch</span></div>
-  </div>
-</section>
-
-<section class="about" id="about" aria-labelledby="ta">
-  <p class="kicker mono rv">About Ferguson</p>
-  <h2 id="ta" class="rv d1">A hometown, family-owned group.</h2>
-  <div class="ag" id="ag">
-    <div class="ac"><small>Roots</small><p>Grew on Norman's famous <strong>Mile of Cars</strong>.</p></div>
-    <div class="ac"><small>Best Price Upfront</small><p>A Best Price Upfront store since <strong>2017</strong>: one fair, upfront price for every customer, with no stressful negotiating.</p></div>
-    <div class="ac"><small>Service and parts</small><p><strong>Three service centers</strong> in Broken Arrow with factory-trained technicians. Its parts operation is the largest wholesale parts distributor in the region.</p></div>
-    <div class="ac"><small>Awards</small><p>Kia President's Club, Dealer of the Year for Buick and GMC, Subaru's Love Promise Customer Commitment Award, and named a top dealership to work for in the country.</p></div>
-    <div class="ac wd"><small>Community</small><p>Supports <strong>Hope Is Alive</strong> recovery homes and the <strong>Underdogs</strong> segment that helps rescue abandoned and injured animals. Team members adopt a cause, with paid volunteer time.</p></div>
+<section class="sec" aria-labelledby="ta">
+  <h2 id="ta" class="rv">About Ferguson</h2>
+  <div class="ag">
+    <div class="ac rv"><small>Roots</small><p>A hometown, family-owned group that grew on Norman's famous <strong>Mile of Cars</strong>.</p></div>
+    <div class="ac rv"><small>Best Price Upfront</small><p>A Best Price Upfront store since <strong>2017</strong>: one fair, upfront price for every customer, with no stressful negotiating.</p></div>
+    <div class="ac rv"><small>Service and parts</small><p><strong>Three service centers</strong> in Broken Arrow with factory-trained technicians. Its parts operation is the largest wholesale parts distributor in the region.</p></div>
+    <div class="ac rv"><small>Awards</small><p>Kia President's Club, Dealer of the Year for Buick and GMC, Subaru's Love Promise Customer Commitment Award, and named a top dealership to work for in the country.</p></div>
+    <div class="ac wd rv"><small>Community</small><p>Supports <strong>Hope Is Alive</strong> recovery homes and the <strong>Underdogs</strong> segment that helps rescue abandoned and injured animals. Team members adopt a cause, with paid volunteer time.</p></div>
   </div>
 </section>
 
 <section class="close" aria-label="Closing">
   <p class="t rv">Thank you for the opportunity. <span>I look forward to talking with you.</span></p>
-  <div class="rv d1"><span class="sig mono">NEON</span></div>
+  <div class="rv"><span class="sig mono">NEON</span></div>
 </section>
 </main>
-
 <footer>
   <b>SOURCES</b><br>
   fergusondeal.com/about-us &nbsp;/&nbsp; fergusonbuickgmc.com/about-us &nbsp;/&nbsp; fergusondeal.com/management-team &nbsp;/&nbsp; GMC 2026 Sierra 3500 trailering chart
 </footer>
-
 <script>
 (function(){
 "use strict";
-var RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var DPR=Math.min(window.devicePixelRatio||1,1.75),CY="34,211,238",visible=!document.hidden;
+var RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches,DPR=Math.min(window.devicePixelRatio||1,1.75),CY="34,211,238",visible=!document.hidden;
 document.addEventListener("visibilitychange",function(){visible=!document.hidden});
-function fit(c){var r=c.getBoundingClientRect();c.width=Math.max(1,Math.round(r.width*DPR));c.height=Math.max(1,Math.round(r.height*DPR));var x=c.getContext("2d");x.setTransform(DPR,0,0,DPR,0,0);return{x:x,w:r.width,h:r.height}}
-
-/* background code grid */
 var bg=document.getElementById("bg"),B,cells=[],CH="01{}/+()<>;:=_".split(""),G=26;
+function fit(c){var r=c.getBoundingClientRect();c.width=Math.max(1,Math.round(r.width*DPR));c.height=Math.max(1,Math.round(r.height*DPR));var x=c.getContext("2d");x.setTransform(DPR,0,0,DPR,0,0);return{x:x,w:r.width,h:r.height}}
 function initBg(){B=fit(bg);cells=[];var cols=Math.ceil(B.w/G),rows=Math.ceil(B.h/G);for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){if(Math.random()<.55)cells.push({x:i*G+8,y:j*G+18,c:CH[(Math.random()*CH.length)|0],a:.035+Math.random()*.05,h:0})}drawBg()}
 function drawBg(){var x=B.x;x.clearRect(0,0,B.w,B.h);x.font="12px JetBrains Mono, monospace";for(var k=0;k<cells.length;k++){var c=cells[k];x.fillStyle=c.h>0?"rgba("+CY+","+(c.a+c.h*.5)+")":"rgba(170,200,210,"+c.a+")";x.fillText(c.c,c.x,c.y)}}
-initBg();
-var lastBg=0;
-function bgLoop(t){if(visible&&t-lastBg>110){lastBg=t;for(var n=0;n<6;n++){var c=cells[(Math.random()*cells.length)|0];if(c){c.c=CH[(Math.random()*CH.length)|0];c.h=1}}for(var k=0;k<cells.length;k++){if(cells[k].h>0)cells[k].h=Math.max(0,cells[k].h-.08)}drawBg()}requestAnimationFrame(bgLoop)}
-if(!RM)requestAnimationFrame(bgLoop);
-
-/* orbit particles */
-var orb=document.getElementById("orbit"),O,rings=[],pts=[];
-function initOrb(){O=fit(orb);rings=[{rx:.46,ry:.17,rot:-.5,n:26,sp:.12},{rx:.40,ry:.30,rot:.9,n:22,sp:-.09},{rx:.30,ry:.11,rot:.25,n:16,sp:.16},{rx:.49,ry:.36,rot:2.1,n:30,sp:.06}];pts=[];rings.forEach(function(r,ri){for(var i=0;i<r.n;i++)pts.push({ri:ri,a:i/r.n*Math.PI*2+Math.random()*.3,s:.6+Math.random()*1.6,o:.35+Math.random()*.65})})}
-function pos(p,t){var r=rings[p.ri],a=p.a+t*r.sp,cx=O.w/2,cy=O.h/2,rx=r.rx*O.w,ry=r.ry*O.w,x=Math.cos(a)*rx,y=Math.sin(a)*ry,c=Math.cos(r.rot),s=Math.sin(r.rot);return{x:cx+x*c-y*s,y:cy+x*s+y*c,z:Math.sin(a)}}
-var oT0=performance.now(),oFade=RM?1:0;
-function drawOrb(now){
-  var t=RM?3:(now-oT0)/1000;oFade=Math.min(1,oFade+.012);var x=O.x;x.clearRect(0,0,O.w,O.h);
-  x.globalAlpha=oFade;
-  rings.forEach(function(r,ri){x.save();x.translate(O.w/2,O.h/2);x.rotate(r.rot);x.beginPath();x.ellipse(0,0,r.rx*O.w,r.ry*O.w,0,0,Math.PI*2);x.strokeStyle="rgba("+CY+",.16)";x.lineWidth=1;x.stroke();x.restore()});
-  var P=pts.map(function(p){return pos(p,t)});
-  /* connector lines between nearby particles */
-  x.lineWidth=1;
-  for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j+=1){if(pts[i].ri===pts[j].ri)continue;var dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=dx*dx+dy*dy,m=(O.w*.085)*(O.w*.085);if(d<m){x.strokeStyle="rgba("+CY+","+(.5*(1-d/m))+")";x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
-  x.shadowColor="rgba("+CY+",.9)";
-  for(var k=0;k<P.length;k++){var q=P[k],pp=pts[k];x.shadowBlur=pp.s*5;x.fillStyle="rgba("+(pp.s>1.8?"103,232,249":CY)+","+(pp.o*(.55+.45*q.z)).toFixed(2)+")";x.beginPath();x.arc(q.x,q.y,pp.s*(.8+.25*q.z),0,Math.PI*2);x.fill()}
-  x.shadowBlur=0;x.globalAlpha=1;
-  if(visible&&!RM)requestAnimationFrame(drawOrb)
-}
-initOrb();requestAnimationFrame(drawOrb);
-var rzT;window.addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(function(){initBg();initOrb();if(RM)requestAnimationFrame(drawOrb)},150)});
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&!RM)requestAnimationFrame(drawOrb)});
-
-/* boot */
-function boot(){document.body.classList.add("ready")}
-if(document.fonts&&document.fonts.ready){Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,700)})]).then(function(){requestAnimationFrame(boot)})}else boot();
-
-/* name letters */
-var nameEl=document.getElementById("nameEl");
-var ci=0;"Taylor Ferguson".split(" ").forEach(function(wd,wi){var w=document.createElement("span");w.className="w";wd.split("").forEach(function(ch){var s=document.createElement("span");s.textContent=ch;s.style.transitionDelay=(RM?0:(ci++)*55)+"ms";w.appendChild(s)});nameEl.appendChild(w);if(!wi)nameEl.appendChild(document.createTextNode(" "))});
-
-/* timeline year counter */
-var YRS=[1974,1988,1990,1996],LBL=["Norman, Oklahoma","Tulsa","Broken Arrow","Buick franchise added"];
-var yr=document.getElementById("yr"),yrl=document.getElementById("yrl"),tns=[].slice.call(document.querySelectorAll(".tn")),tlf=document.getElementById("tlf");
-var vertical=function(){return window.matchMedia("(max-width:560px)").matches};
-function setTl(p){
-  var seg=p*3,i=Math.min(2,Math.floor(seg)),f=seg-i,y=Math.round(YRS[i]+(YRS[i+1]-YRS[i])*f);
-  yr.textContent=y;var li=0;for(var z=0;z<4;z++)if(p>=z/3-.001)li=z;yrl.textContent=LBL[li];
-  tlf.style.transform=vertical()?"scaleY("+p+")":"scaleX("+p+")";
-  tns.forEach(function(n,k){n.classList.toggle("hit",p>=k/3-.001)})
-}
-function runTl(){
-  if(RM){setTl(1);return}
-  var s=performance.now(),D=4600;setTl(0);
-  (function st(t){var p=Math.min(1,(t-s)/D),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;setTl(e);if(p<1)requestAnimationFrame(st)})(s)
-}
-if(RM)setTl(1);
-
-/* count up */
-var cnt=document.getElementById("cnt");
-function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
-function runCount(){
-  if(RM){cnt.textContent="36,000";return}
-  var s=performance.now(),D=2600;
-  (function st(t){var p=Math.min(1,(t-s)/D),e=1-Math.pow(1-p,4);cnt.textContent=fmt(Math.round(36000*e));if(p<1)requestAnimationFrame(st)})(s)
-}
-if(!RM)cnt.textContent="0";
-
-/* reveal */
-var pq=document.getElementById("pq"),bar=document.getElementById("bar");
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);el.classList.add("on");
-  var sec=el.closest("section");
-  if(sec&&!sec.dataset.go){sec.dataset.go=1;sec.classList.add("go");
-    if(sec.id==="q1")setTimeout(runTl,RM?0:500);
-    if(sec.id==="q6")setTimeout(runCount,RM?0:400)}
-})},{threshold:.2,rootMargin:"0px 0px -6% 0px"});
-document.querySelectorAll(".rv,#ag,.about").forEach(function(el){io.observe(el)});
-document.querySelectorAll(".q").forEach(function(s){s.dataset.q&&0});
-/* about section reveals its cards */
-var ab=document.getElementById("about");
-new IntersectionObserver(function(es,o){if(es[0].isIntersecting){ab.classList.add("go");o.disconnect()}},{threshold:.15}).observe(ab);
-if(RM)document.querySelectorAll(".q,.about").forEach(function(s){s.classList.add("go")});
-
-/* progress */
-var secs=[].slice.call(document.querySelectorAll(".q"));
-function prog(){
-  var h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.min(1,scrollY/h):0;bar.style.transform="scaleX("+p+")";
-  var cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.5)cur=i+1});pq.textContent=String(cur).padStart(2,"0")
-}
-prog();window.addEventListener("scroll",function(){requestAnimationFrame(prog)},{passive:true});
+initBg();var last=0;
+function loop(t){if(visible&&t-last>110){last=t;for(var n=0;n<6;n++){var c=cells[(Math.random()*cells.length)|0];if(c){c.c=CH[(Math.random()*CH.length)|0];c.h=1}}for(var k=0;k<cells.length;k++){if(cells[k].h>0)cells[k].h=Math.max(0,cells[k].h-.08)}drawBg()}requestAnimationFrame(loop)}
+if(!RM)requestAnimationFrame(loop);
+window.addEventListener("resize",function(){initBg()});
+var v=document.getElementById("v");
+if(RM){v.removeAttribute("autoplay");v.pause()}
+else{var pp=v.play();if(pp&&pp.catch)pp.catch(function(){})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll(".rv").forEach(function(el,i){el.style.transitionDelay=((i%3)*90)+"ms";io.observe(el)});
 })();
 </script>
 </body>
