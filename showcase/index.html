@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Showcase | Neon Orbital</title>
+<meta name="description" content="iPhone apps, printable wall art, spreadsheet templates, paperback log books and original music by Neon Burgess.">
+<link rel="canonical" href="https://neonorbital.com/showcase/">
+<meta name="theme-color" content="#05080a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/showcase/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/showcase/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/showcase/app.css">
+</head>
+<body class="boot">
+<a class="skip" href="#main">Skip to main content</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="top" role="banner">
+  <a class="brand" href="https://neonorbital.com/" aria-label="Neon Orbital home">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4.2" fill="currentColor"/><ellipse cx="16" cy="16" rx="13" ry="5.2" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-28 16 16)"/></svg>
+    <span class="brand-t">NEON <i>//</i> ORBITAL</span>
+    <span class="brand-s">SYSTEM MAP / SELECTED WORK</span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#map"><b>00</b> Orbit</a><a href="#apps"><b>01</b> Apps</a><a href="#etsy"><b>02</b> Etsy</a><a href="#books"><b>03</b> Books</a><a href="#music"><b>04</b> Music</a><a href="#log"><b>05</b> Log</a>
+  </nav>
+  <div class="top-r mono">
+    <span class="clock" aria-label="Your local time"><span id="clock">--:--:--</span> <small>LOCAL</small></span>
+  </div>
+</header>
+
+<aside class="ticker mono" aria-label="Facts">
+  <span class="ticker-tag">FEED</span>
+  <div class="ticker-win"><div class="ticker-track" id="ticker">
+    <span>317 ACTIVE LISTINGS <em>ETSY / NEONMINDWORKS</em></span>
+    <span>8 SINGLES <em>NEON INC / 2026</em></span>
+    <span>HEAR &amp; FIND <em>ON THE APP STORE SINCE OCT 27, 2026</em></span>
+    <span>EVENPAGE <em>102 THEMES / 48 FONTS / 10 LANGUAGES</em></span>
+    <span>6 PAPERBACKS <em>AMAZON / NEONMINDWORKS</em></span>
+    <span>15 YEARS <em>HOLLYWOOD</em></span>
+    <span>10 YEARS <em>OSAKA, JAPAN</em></span>
+    <span>5 APPS <em>IN THE WORKS</em></span>
+    <span>PRINTS FROM $4.99 <em>INSTANT DOWNLOAD</em></span>
+  </div></div>
+</aside>
+
+<main id="main">
+
+<section class="opener" id="map" aria-labelledby="h1">
+  <div class="orbit-stage">
+    <canvas id="orbit" aria-hidden="true"></canvas>
+    <div class="tags mono" aria-hidden="true">
+      <span class="tag t1">15 YRS<b>HOLLYWOOD</b></span>
+      <span class="tag t2">10 YRS<b>OSAKA, JAPAN</b></span>
+      <span class="tag t3">317<b>ETSY LISTINGS</b></span>
+      <span class="tag t4">8<b>SINGLES</b></span>
+      <span class="tag t5">102<b>EVENPAGE THEMES</b></span>
+      <span class="tag t6">6<b>PAPERBACKS</b></span>
+    </div>
+    <span class="core mono" aria-hidden="true">NEON</span>
+  </div>
+  <div class="opener-copy">
+    <p class="kicker mono" data-scramble>neonorbital.com <i>/</i> system map</p>
+    <h1 id="h1"><span class="ln"><span>Neon Orbital.</span></span><span class="ln dim"><span>One maker,</span></span><span class="ln dim"><span>many orbits.</span></span></h1>
+    <a class="scroll-cue mono" href="#intro">The work <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<section class="hero intro" id="intro" aria-label="About Neon Orbital and project routing">
+  <div class="hero-l">
+    <p class="kicker mono" data-scramble>00 <i>/</i> every project</p>
+    <p class="lead">Neon Orbital is the company of Neon Burgess. Inspired by 15 years in Hollywood and 10 years in Osaka, Japan, Neon creates iPhone apps and games, digital wall art, spreadsheet templates, and original music as NEON INC.</p>
+    <div class="ctas">
+      <a class="btn pri" href="#apps">Explore the work</a>
+      <a class="btn" href="https://neonorbital.com/">neonorbital.com <span aria-hidden="true">↗</span></a>
+    </div>
+    <dl class="stats">
+      <div><dt class="mono">Etsy listings</dt><dd><span class="count" data-to="317">317</span></dd></div>
+      <div><dt class="mono">NEON INC singles</dt><dd><span class="count" data-to="8">8</span></dd></div>
+      <div><dt class="mono">Paperbacks</dt><dd><span class="count" data-to="6">6</span></dd></div>
+      <div><dt class="mono">Evenpage themes</dt><dd><span class="count" data-to="102">102</span></dd></div>
+    </dl>
+  </div>
+
+  <div class="graph panel" id="graph">
+    <div class="ph mono"><span>00 / ROUTING</span><span class="ok">5 NODES</span></div>
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="origin" id="onode">
+      <span class="o-dot" aria-hidden="true"></span>
+      <strong class="mono">neon.orbital</strong>
+      <span class="mono">every project</span>
+    </div>
+    <ul class="nodes" id="nodes">
+      <li><a class="node" href="#apps" data-k="apps"><span class="nk mono">apps/</span><span class="nv mono">Evenpage · Hear &amp; Find</span></a></li>
+      <li><a class="node" href="#etsy" data-k="etsy"><span class="nk mono">etsy/</span><span class="nv mono">317 listings</span></a></li>
+      <li><a class="node" href="#books" data-k="books"><span class="nk mono">amazon/</span><span class="nv mono">6 paperbacks</span></a></li>
+      <li><a class="node" href="#music" data-k="music"><span class="nk mono">music/</span><span class="nv mono">8 singles</span></a></li>
+      <li><a class="node soon" href="#next" data-k="next"><span class="nk mono">next/</span><span class="nv mono">5 apps coming</span></a></li>
+    </ul>
+    <p class="g-foot mono">Pick a node to jump to it.</p>
+  </div>
+</section>
+
+<!-- 01 APPS -->
+<section class="sec" id="apps" aria-labelledby="apps-h">
+  <div class="sec-h"><p class="num mono">01 /</p><h2 id="apps-h">iPhone apps</h2><p class="sec-s mono">ON THE APP STORE</p></div>
+  <div class="grid g-apps">
+    <article class="panel p-even reveal">
+      <div class="ph mono"><span data-scramble>EVENPAGE / FIVE YEAR JOURNAL</span><span class="ok">APP STORE</span></div>
+      <div class="even-body">
+        <div class="even-l">
+          <div class="app-id"><img src="/assets/img/evenpage/icon-128.webp" width="64" height="64" alt="" loading="lazy"><div><h3>Evenpage</h3><p>A five-year journal for iPhone. Every date is one page that holds five years.</p></div></div>
+          <div class="fiveyear mono" aria-label="One date, five years: 2022 to 2026 on one page">
+            <div class="fy-h"><span>NOV 28</span><span>ONE PAGE</span></div>
+            <div class="fy-r"><span>2026</span><i style="--w:86%"></i></div>
+            <div class="fy-r"><span>2025</span><i style="--w:62%"></i></div>
+            <div class="fy-r"><span>2024</span><i style="--w:74%"></i></div>
+            <div class="fy-r"><span>2023</span><i style="--w:48%"></i></div>
+            <div class="fy-r"><span>2022</span><i style="--w:68%"></i></div>
+          </div>
+        </div>
+        <div class="even-r">
+          <ul class="spec mono">
+            <li><b class="count" data-to="102">102</b><span>themes</span></li>
+            <li><b class="count" data-to="48">48</b><span>fonts</span></li>
+            <li><b class="count" data-to="10">10</b><span>languages</span></li>
+            <li><b>iCloud</b><span>backup</span></li>
+            <li><b>Face ID</b><span>lock</span></li>
+            <li><b>No ads</b><span>no account</span></li>
+          </ul>
+          <p class="note">Full Version is a one-time $3.99 in-app purchase that unlocks all 102 themes, day and month themes and PDF books. No subscription.</p>
+          <div class="links"><a class="btn pri sm" href="https://apps.apple.com/app/id6829086929">App Store <span aria-hidden="true">↗</span></a><a class="btn sm" href="https://neonorbital.com/evenpage/">More about Evenpage</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel p-hear reveal">
+      <div class="ph mono"><span data-scramble>HEAR &amp; FIND / LEARN ENGLISH</span><span class="ok">APP STORE</span></div>
+      <div class="app-id"><img src="/assets/img/apps/hear-find-icon.webp" width="64" height="64" alt="" loading="lazy"><div><h3>Hear &amp; Find</h3><p>A listening game for learning English words. Hear a word, then find that thing in a 3D house and tap it.</p></div></div>
+      <canvas class="wave" id="wave" height="70" aria-hidden="true"></canvas>
+      <ol class="steps mono" id="steps"><li class="on">01 HEAR</li><li>02 FIND</li><li>03 TAP</li></ol>
+      <ul class="kv mono">
+        <li><span>Words</span><b>250+ words and short phrases</b></li>
+        <li><span>Device</span><b>iPhone, iOS 16.4 or later</b></li>
+        <li><span>Age rating</span><b>4+</b></li>
+        <li><span>Released</span><b>Oct 27, 2026</b></li>
+      </ul>
+      <div class="links"><a class="btn pri sm" href="https://apps.apple.com/us/app/hear-find-learn-english/id6825252007">App Store <span aria-hidden="true">↗</span></a><a class="btn sm" href="https://neonorbital.com/hear-find.html">More about Hear &amp; Find</a></div>
+    </article>
+
+    <article class="panel p-next reveal" id="next">
+      <div class="ph mono"><span data-scramble>QUEUE / IN THE WORKS</span><span class="dimtag">5 COMING</span></div>
+      <ul class="queue mono">
+        <li><span>04</span><b>Scroll to Stove</b><em>recipe box</em><i>coming</i></li>
+        <li><span>05</span><b>Yatai Town</b><em>match-3 puzzle</em><i>coming</i></li>
+        <li><span>06</span><b>Below 400</b><em>Part 107 test prep</em><i>coming</i></li>
+        <li><span>07</span><b>Neon Savings Check</b><em>receipt checker</em><i>coming</i></li>
+        <li><span>08</span><b>Honest Verse</b><em>King James Bible</em><i>coming</i></li>
+      </ul>
+      <a class="more mono" href="https://neonorbital.com/apps.html">All apps <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+</section>
+
+<!-- 02 ETSY -->
+<section class="sec" id="etsy" aria-labelledby="etsy-h">
+  <div class="sec-h"><p class="num mono">02 /</p><h2 id="etsy-h">Etsy shop</h2><p class="sec-s mono">NEONMINDWORKS</p></div>
+  <div class="grid g-etsy">
+    <article class="panel p-count reveal">
+      <div class="ph mono"><span data-scramble>SHOP / ACTIVE LISTINGS</span><span class="ok">NOV 28, 2026</span></div>
+      <p class="big"><span class="count" data-to="317">317</span></p>
+      <p class="big-s">active listings in the NeonMindWorks shop, sold as instant digital downloads from $4.99.</p>
+      <ul class="lanes mono">
+        <li>Printable wall art</li><li>Spreadsheet templates</li><li>Fillable PDF forms</li><li>Editable sign bundles</li>
+      </ul>
+      <div class="links"><a class="btn pri sm" href="https://www.etsy.com/shop/NeonMindWorks">Visit the shop <span aria-hidden="true">↗</span></a><a class="btn sm" href="https://neonorbital.com/shop.html">Shop page</a></div>
+    </article>
+
+    <article class="panel p-art reveal">
+      <div class="ph mono"><span data-scramble>WALL ART / PRINTABLE</span><span class="dimtag">8 OF MANY</span></div>
+      <ul class="art">
+        <li><a href="https://www.etsy.com/listing/4612499953"><img src="/assets/img/art/4612499953-480.webp" alt="Mediterranean, set of 3" loading="lazy" width="480" height="641"><span class="mono">Mediterranean</span></a></li>
+        <li><a href="https://www.etsy.com/listing/4615538893"><img src="/assets/img/art/4615538893-480.webp" alt="Moonlit Oak on the Meadow" loading="lazy" width="480" height="641"><span class="mono">Moonlit Oak</span></a></li>
+        <li><a href="https://www.etsy.com/listing/4615527174"><img src="/assets/img/art/4615527174-480.webp" alt="Cherry Blossom and Songbird" loading="lazy" width="480" height="641"><span class="mono">Cherry Blossom</span></a></li>
+        <li><a href="https://www.etsy.com/listing/4614810076"><img src="/assets/img/art/4614810076-480.webp" alt="Woman Reading by a Window" loading="lazy" width="480" height="641"><span class="mono">Woman Reading</span></a></li>
+        <li><a href="https://www.etsy.com/listing/4615539915"><img src="/assets/img/art/4615539915-480.webp" alt="Haystacks at Golden Hour" loading="lazy" width="480" height="641"><span class="mono">Haystacks</span></a></li>
+        <li><a href="https://www.etsy.com/listing/4613919291"><img src="/assets/img/art/4613919291-480.webp" alt="Autumn Forest Stag" loading="lazy" width="480" height="641"><span class="mono">Forest Stag</span></a></li>
+        <li><a href="https://www.etsy.com/listing/4615536971"><img src="/assets/img/art/4615536971-480.webp" alt="River Bend at Dusk" loading="lazy" width="480" height="641"><span class="mono">River Bend</span></a></li>
+        <li><a href="https://www.etsy.com/listing/4613935174"><img src="/assets/img/art/4613935174-480.webp" alt="Dark Floral Still Life" loading="lazy" width="480" height="641"><span class="mono">Dark Floral</span></a></li>
+      </ul>
+    </article>
+
+    <article class="panel p-tape reveal">
+      <div class="ph mono"><span data-scramble>LISTING TAPE / TEMPLATES</span><span class="ok">LINKED</span></div>
+      <div class="tape-h mono"><span>LISTING</span><span>TITLE</span><span>TYPE</span></div>
+      <div class="tape-win"><ul class="tape mono" id="tape">
+        <li><a href="https://www.etsy.com/listing/4627517758"><span>4627517758</span><b>Candle Business Spreadsheet</b><em>sheet</em></a></li>
+        <li><a href="https://www.etsy.com/listing/4627514454"><span>4627514454</span><b>Event Planner Business Spreadsheet</b><em>sheet</em></a></li>
+        <li><a href="https://www.etsy.com/listing/4627511088"><span>4627511088</span><b>Wedding Sign Bundle</b><em>slides</em></a></li>
+        <li><a href="https://www.etsy.com/listing/4627496591"><span>4627496591</span><b>Esthetician Forms Bundle</b><em>pdf</em></a></li>
+        <li><a href="https://www.etsy.com/listing/4601104267"><span>4601104267</span><b>Small Business Bookkeeping</b><em>sheet</em></a></li>
+        <li><a href="https://www.etsy.com/listing/4587841458"><span>4587841458</span><b>Zero-Based Monthly Budget</b><em>sheet</em></a></li>
+        <li><a href="https://www.etsy.com/listing/4602780274"><span>4602780274</span><b>Invoice and Payment Tracker</b><em>sheet</em></a></li>
+        <li><a href="https://www.etsy.com/listing/4601273804"><span>4601273804</span><b>Recipe Cost Calculator</b><em>sheet</em></a></li>
+        <li><a href="https://www.etsy.com/listing/4606657132"><span>4606657132</span><b>Grant Tracker for Nonprofits</b><em>sheet</em></a></li>
+      </ul></div>
+    </article>
+  </div>
+</section>
+
+<!-- 03 BOOKS -->
+<section class="sec" id="books" aria-labelledby="books-h">
+  <div class="sec-h"><p class="num mono">03 /</p><h2 id="books-h">Paperbacks on Amazon</h2><p class="sec-s mono">AUTHOR / NEONMINDWORKS</p></div>
+  <article class="panel p-books reveal">
+    <div class="ph mono"><span data-scramble>KDP / PAGE COUNT BY TITLE</span><span class="ok">$9.99 EACH</span></div>
+    <div class="books-h mono"><span>TITLE</span><span>TRIM</span><span>PAGES</span></div>
+    <ul class="books mono">
+      <li><a href="https://www.amazon.com/dp/B0HRHMH1ZB"><b>Monthly Budget Planner</b><span>8.5 × 11 in</span><i style="--p:108"><em>108</em></i></a></li>
+      <li><a href="https://www.amazon.com/dp/B0HRJ2QX5W"><b>Password Log Book</b><span>6 × 9 in</span><i style="--p:108"><em>108</em></i></a></li>
+      <li><a href="https://www.amazon.com/dp/B0HRWTVQWR"><b>Mileage Log Book</b><span>6 × 9 in</span><i style="--p:108"><em>108</em></i></a></li>
+      <li><a href="https://www.amazon.com/dp/B0HRXF62NS"><b>Blood Pressure Log Book</b><span>8.5 × 11 in</span><i style="--p:72"><em>72</em></i></a></li>
+      <li><a href="https://www.amazon.com/s?k=Bill+Payment+Tracker+NeonMindWorks&amp;i=stripbooks"><b>Bill Payment Tracker</b><span>8.5 × 11 in</span><i style="--p:108"><em>108</em></i></a></li>
+      <li><a href="https://www.amazon.com/s?k=Vehicle+Maintenance+Log+Book+NeonMindWorks&amp;i=stripbooks"><b>Vehicle Maintenance Log Book</b><span>6 × 9 in</span><i style="--p:108"><em>108</em></i></a></li>
+    </ul>
+    <a class="more mono" href="https://neonorbital.com/planners.html">All planners and log books <span aria-hidden="true">→</span></a>
+  </article>
+</section>
+
+<!-- 04 MUSIC -->
+<section class="sec" id="music" aria-labelledby="music-h">
+  <div class="sec-h"><p class="num mono">04 /</p><h2 id="music-h">Music as NEON INC</h2><p class="sec-s mono">VIA DISTROKID / ALL MAJOR PLATFORMS</p></div>
+  <div class="grid g-music">
+    <article class="panel p-time reveal">
+      <div class="ph mono"><span data-scramble>RELEASES / 2026 TIMELINE</span><span class="ok">8 SINGLES</span></div>
+      <div class="timeline" id="timeline" aria-hidden="true"><canvas id="spec" height="120"></canvas><div class="tl-axis mono"><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span><span>JUL</span><span>AUG</span></div></div>
+      <ol class="tracks mono">
+        <li><a href="https://music.apple.com/us/album/stunning-eyes-and-cheekbones-single/1878305646"><img src="/assets/img/music/919765261-360.webp" alt="" loading="lazy" width="40" height="40"><b>Stunning Eyes And Cheekbones</b><span>FEB</span></a></li>
+        <li><a href="https://music.apple.com/us/album/nebulas-everywhere-single/1880158534"><img src="/assets/img/music/925137381-360.webp" alt="" loading="lazy" width="40" height="40"><b>Nebulas Everywhere</b><span>FEB</span></a></li>
+        <li><a href="https://music.apple.com/us/album/future-me-single/1881776967"><img src="/assets/img/music/930228241-360.webp" alt="" loading="lazy" width="40" height="40"><b>Future Me</b><span>MAR</span></a></li>
+        <li><a href="https://music.apple.com/us/album/does-it-rip-their-hearts-out-single/6777181633"><img src="/assets/img/music/999295231-360.webp" alt="" loading="lazy" width="40" height="40"><b>Does it Rip Their Hearts Out?</b><span>JUN</span></a></li>
+        <li><a href="https://music.apple.com/us/album/sucker-for-the-lights-single/6782932871"><img src="/assets/img/music/1010476951-360.webp" alt="" loading="lazy" width="40" height="40"><b>Sucker for the Lights</b><span>JUN</span></a></li>
+        <li><a href="https://music.apple.com/us/album/pinks-blues-single/6787510499"><img src="/assets/img/music/1021439421-360.webp" alt="" loading="lazy" width="40" height="40"><b>Pinks Blues</b><span>JUL</span></a></li>
+        <li><a href="https://music.apple.com/us/album/no-one-cares-single/6788214613"><img src="/assets/img/music/1022806761-360.webp" alt="" loading="lazy" width="40" height="40"><b>No One Cares</b><span>JUL</span></a></li>
+        <li><a href="https://music.apple.com/us/album/that-cloud-is-solid-single/6789800196"><img src="/assets/img/music/1026421302-360.webp" alt="" loading="lazy" width="40" height="40"><b>That Cloud Is Solid</b><span>AUG</span></a></li>
+      </ol>
+      <div class="links"><a class="btn pri sm" href="https://open.spotify.com/artist/3OYstIIa4joWEZwXMlXkkf">Spotify <span aria-hidden="true">↗</span></a><a class="btn sm" href="https://music.apple.com/us/artist/neon-inc/1877514833">Apple Music</a><a class="btn sm" href="https://music.youtube.com/channel/UCfcmlJO7ASigIwQbq_SFbeQ">YouTube Music</a><a class="btn sm" href="https://neonorbital.com/music.html">All singles</a></div>
+    </article>
+  </div>
+</section>
+
+<!-- 05 LOG -->
+<section class="sec" id="log" aria-labelledby="log-h">
+  <div class="sec-h"><p class="num mono">05 /</p><h2 id="log-h">Log</h2><p class="sec-s mono">2026 / NEON BURGESS</p></div>
+  <div class="grid g-log">
+    <article class="panel p-log reveal">
+      <div class="ph mono"><span data-scramble>LOG / 2026</span><span class="ok">REAL DATES</span></div>
+      <ol class="log mono">
+        <li><time>2026-02</time><span>Single out: <b>Stunning Eyes And Cheekbones</b></span></li>
+        <li><time>2026-02</time><span>Single out: <b>Nebulas Everywhere</b></span></li>
+        <li><time>2026-03</time><span>Single out: <b>Future Me</b></span></li>
+        <li><time>2026-06</time><span>Singles out: <b>Does it Rip Their Hearts Out?</b>, <b>Sucker for the Lights</b></span></li>
+        <li><time>2026-07</time><span>Singles out: <b>Pinks Blues</b>, <b>No One Cares</b></span></li>
+        <li><time>2026-08</time><span>Single out: <b>That Cloud Is Solid</b></span></li>
+        <li><time>2026-10-27</time><span><b>Hear &amp; Find</b> released on the App Store</span></li>
+        <li><time>2026-11-27</time><span>Guide published: <a href="https://neonorbital.com/guides/irs-mileage-log-requirements.html">IRS mileage log rules</a></span></li>
+        <li><time>2026-11-28</time><span>Etsy shop at <b>317</b> active listings</span></li>
+      </ol>
+    </article>
+    <article class="panel p-op reveal">
+      <div class="ph mono"><span data-scramble>OPERATOR / NEON BURGESS</span><span class="ok">NEON ORBITAL LLC</span></div>
+      <div class="bio">
+        <p>Neon Burgess runs Neon Orbital LLC, with a crew of Grok Bot agents handling the busy work so ideas ship fast.</p>
+        <div class="links"><a class="btn sm" href="https://neonorbital.com/about.html">About Neon</a><a class="btn sm" href="https://x.com/Neon_on_X">Neon on X <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="foot mono">
+  <div class="foot-l"><span>NEON <i>//</i> ORBITAL</span><span class="sep">APPS / ETSY / AMAZON / MUSIC</span></div>
+  <nav aria-label="Site"><a href="https://neonorbital.com/apps.html">Apps</a><a href="https://neonorbital.com/shop.html">Shop</a><a href="https://neonorbital.com/planners.html">Planners</a><a href="https://neonorbital.com/music.html">Music</a><a href="https://neonorbital.com/about.html">About</a></nav>
+  <span>© 2026 Neon Orbital LLC</span>
+</footer>
+<script src="/showcase/app.js" defer></script>
+</body>
+</html>

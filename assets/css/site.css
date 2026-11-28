@@ -93,7 +93,7 @@ body.menu-open{overflow:hidden}
 .mnav li a{display:flex;justify-content:space-between;align-items:baseline;font:360 clamp(2rem,9vw,3rem)/1.25 var(--serif);padding:.18em 0;transform:translateY(105%);transition:transform .8s var(--ease)}
 .mnav li a small{font:500 .75rem var(--sans);color:var(--muted);letter-spacing:.1em}
 body.menu-open .mnav li a{transform:none}
-.mnav li:nth-child(2) a{transition-delay:.04s}.mnav li:nth-child(3) a{transition-delay:.08s}.mnav li:nth-child(4) a{transition-delay:.12s}.mnav li:nth-child(5) a{transition-delay:.16s}.mnav li:nth-child(6) a{transition-delay:.2s}.mnav li:nth-child(7) a{transition-delay:.24s}.mnav li:nth-child(8) a{transition-delay:.28s}
+.mnav li:nth-child(2) a{transition-delay:.04s}.mnav li:nth-child(3) a{transition-delay:.08s}.mnav li:nth-child(4) a{transition-delay:.12s}.mnav li:nth-child(5) a{transition-delay:.16s}.mnav li:nth-child(6) a{transition-delay:.2s}.mnav li:nth-child(7) a{transition-delay:.24s}.mnav li:nth-child(8) a{transition-delay:.28s}.mnav li:nth-child(9) a{transition-delay:.32s}
 .mnav .foot{display:flex;gap:20px;flex-wrap:wrap;font-size:.95rem;color:var(--muted)}
 @media (max-width:900px){.nav{display:none}.menu-btn{display:block}}
 
