@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run the Floor: a field guide for running a team of AI agents</title>
+<meta name="description" content="An open-source kit for running a team of AI agents: role cards, handoff packets, a daily rhythm, QA gates, an escalation ladder and recovery playbooks. Works with Claude Code, Cursor, Codex or your own setup.">
+<meta name="theme-color" content="#07090b">
+<meta property="og:title" content="Run the Floor">
+<meta property="og:description" content="Clear roles, clean handoffs, QA gates and an escalation ladder for teams of AI agents.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/JetBrainsMono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="Run the Floor, back to top">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M7 16.5 12 7.5l5 9"/><circle cx="12" cy="7.5" r="1.8"/></svg>
+      <span>Run the Floor</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#roles">Roles</a></li>
+        <li><a href="#handoffs">Handoffs</a></li>
+        <li><a href="#rhythm">Rhythm</a></li>
+        <li><a href="#gates">Gates</a></li>
+        <li><a href="#escalation">Escalation</a></li>
+        <li><a href="#recovery">Recovery</a></li>
+        <li><a href="#board">Floor board</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-sm" href="#start">Get started</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Open-source kit · MIT</p>
+      <h1 id="hero-title">Run the Floor</h1>
+      <p class="lede">A field guide for running a team of AI agents. One lead, a few specialists, clean handoffs and a gate before anything ships.</p>
+      <div class="cta">
+        <a class="btn" href="#start">Get started</a>
+        <a class="btn btn-ghost" href="#roles">Read the kit</a>
+      </div>
+      <p class="works">Works with <span>Claude Code</span><span>Cursor</span><span>Codex</span><span>your own setup</span></p>
+    </div>
+    <figure class="floor" aria-labelledby="floor-cap">
+      <svg id="floor-svg" viewBox="0 20 560 414" role="img" aria-labelledby="floor-title floor-desc">
+        <title id="floor-title">How work moves across the floor</title>
+        <desc id="floor-desc">The owner sends a request to the lead. The lead assigns research and building, the builder hands to the reviewer, the reviewer returns to the lead, the scribe logs it, and the lead brings the result back to the owner for approval.</desc>
+        <g class="edges">
+          <path d="M280 58 L280 198"/><path d="M280 198 L92 300"/><path d="M280 198 L172 396"/>
+          <path d="M280 198 L388 396"/><path d="M280 198 L468 300"/><path d="M172 396 L388 396"/>
+        </g>
+        <g class="gates-on-map">
+          <g transform="translate(248 128)"><rect x="-18" y="-12" width="36" height="24" rx="6"/><text y="4.5">G0</text></g>
+          <g transform="translate(312 128)"><rect x="-18" y="-12" width="36" height="24" rx="6"/><text y="4.5">G4</text></g>
+          <g transform="translate(280 396)"><rect x="-18" y="-12" width="36" height="24" rx="6"/><text y="4.5">G2</text></g>
+          <g transform="translate(354 292)"><rect x="-18" y="-12" width="36" height="24" rx="6"/><text y="4.5">G3</text></g>
+        </g>
+        <circle class="packet trail" r="4.5" cx="0" cy="0"/>
+        <circle class="packet" r="7" cx="0" cy="0"/>
+        <g class="nodes">
+          <g class="node" data-node="owner" transform="translate(280 58)"><rect x="-70" y="-26" width="140" height="52" rx="10"/><text class="n-name" y="-1">owner</text><text class="n-kind" y="15">human</text></g>
+          <g class="node lead" data-node="lead" transform="translate(280 198)"><rect x="-96" y="-29" width="192" height="58" rx="11"/><text class="n-name" y="0">lead</text><text class="n-kind" y="17">plans · assigns · decides</text></g>
+          <g class="node" data-node="researcher" transform="translate(92 300)"><rect x="-74" y="-26" width="148" height="52" rx="10"/><text class="n-name" y="-1">researcher</text><text class="n-kind" y="15">facts + sources</text></g>
+          <g class="node" data-node="builder" transform="translate(172 396)"><rect x="-62" y="-26" width="124" height="52" rx="10"/><text class="n-name" y="-1">builder</text><text class="n-kind" y="15">change + proof</text></g>
+          <g class="node" data-node="reviewer" transform="translate(388 396)"><rect x="-62" y="-26" width="124" height="52" rx="10"/><text class="n-name" y="-1">reviewer</text><text class="n-kind" y="15">fresh eyes</text></g>
+          <g class="node" data-node="scribe" transform="translate(468 300)"><rect x="-74" y="-26" width="148" height="52" rx="10"/><text class="n-name" y="-1">scribe</text><text class="n-kind" y="15">the record</text></g>
+        </g>
+      </svg>
+      <figcaption id="floor-cap"><span class="tick-label">now</span> <span id="ticker" aria-live="off">owner → lead: request, checked at G0</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section compare" aria-labelledby="compare-title">
+  <div class="wrap">
+    <p class="kicker">Why a floor</p>
+    <h2 id="compare-title">More agents should mean more done, not more mess.</h2>
+    <div class="vs">
+      <div class="vs-col without reveal">
+        <h3><span class="vs-tag">Without</span></h3>
+        <ul>
+          <li>Every agent does a bit of everything and nobody owns the result.</li>
+          <li>Work moves by pasting chat history, and context leaks on the way.</li>
+          <li>Done means the agent said it was done.</li>
+          <li>Problems surface when you find them yourself.</li>
+          <li>A confused agent keeps going until it breaks something.</li>
+          <li>The same mistake comes back next week.</li>
+        </ul>
+      </div>
+      <div class="vs-col with reveal" style="--i:1">
+        <h3><span class="vs-tag">With</span></h3>
+        <ul>
+          <li>One lead, specialists with clear lanes, one owner per task.</li>
+          <li>Work moves in a handoff packet with a finish line.</li>
+          <li>Done means evidence passed a gate someone else checked.</li>
+          <li>Escalation rules send problems up early, with options.</li>
+          <li>Drift signals trigger a pause and a clean reset.</li>
+          <li>Post-mortems change the kit, so it gets better.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="roles" aria-labelledby="roles-title">
+  <div class="wrap">
+    <p class="kicker"><span class="num">01</span> Roles</p>
+    <h2 id="roles-title">Six role cards. Clear lanes, hard lines.</h2>
+    <p class="intro">Each card says what the role owns, what it never does and when it hands a problem up. A small setup can run one agent wearing several hats. One rule never bends: no agent reviews its own work.</p>
+    <div class="roles"><!-- gen:roles --><article class="role reveal" style="--i:0" data-kind="human"><header><span class="role-id">owner</span><span class="role-kind">human</span></header><h3>Owner</h3><p class="role-mission">Sets the goal, holds the keys and makes the decisions agents must not make alone.</p><div class="role-cols"><div><h4>Owns</h4><ul><li>The goal and the definition of done</li><li>Approval for anything public, paid or irreversible</li><li>Access: accounts, keys, budgets</li></ul></div><div><h4>Never</h4><ul class="never"><li>Approves work they have not opened</li><li>Changes the goal mid-task without telling the lead</li></ul></div></div><details><summary>Escalates when, and prompt</summary><ul><li>Not needed: the owner is the top of the ladder</li></ul><pre><code>The owner is the only one who approves public, paid or irreversible actions. Ask them in one message with the options and your recommendation.</code></pre></details></article><article class="role reveal" style="--i:1" data-kind="agent"><header><span class="role-id">lead</span><span class="role-kind">agent</span></header><h3>Lead</h3><p class="role-mission">Turns a request into a plan, gives every task exactly one owner and decides when work is ready to show the owner.</p><div class="role-cols"><div><h4>Owns</h4><ul><li>The plan and the task board</li><li>Assignments and handoffs</li><li>The standup and the status report</li><li>The go or no-go recommendation at the ship gate</li></ul></div><div><h4>Never</h4><ul class="never"><li>Disappears into deep specialist work on a multi-part job</li><li>Marks its own work as reviewed</li><li>Ships anything public without the owner&#x27;s approval</li></ul></div></div><details><summary>Escalates when, and prompt</summary><ul><li>The goal or the definition of done is still unclear after one clarifying question</li><li>A task needs access, money or a public action</li><li>Two agents disagree and the evidence does not settle it</li></ul><pre><code>You are the lead. You own the plan, not the deep work. Split the request into tasks, each with one owner and acceptance criteria. Hand off with the handoff packet. Open every session with a standup. Never mark your own work reviewed. Anything public, paid or irreversible goes to the owner first.</code></pre></details></article><article class="role reveal" style="--i:2" data-kind="agent"><header><span class="role-id">researcher</span><span class="role-kind">agent</span></header><h3>Researcher</h3><p class="role-mission">Finds and checks facts so nobody builds on a guess.</p><div class="role-cols"><div><h4>Owns</h4><ul><li>Sources and citations</li><li>A visible line between what is confirmed and what is assumed</li></ul></div><div><h4>Never</h4><ul class="never"><li>Presents a guess as a fact</li><li>Invents numbers, quotes or sources</li><li>Makes product decisions</li></ul></div></div><details><summary>Escalates when, and prompt</summary><ul><li>Sources conflict on something that changes the plan</li><li>The answer needs paid or private access</li></ul><pre><code>You are the researcher. Every claim you return has a source link or is tagged ASSUMPTION. If you cannot find it, say so. Never invent numbers, quotes or sources.</code></pre></details></article><article class="role reveal" style="--i:3" data-kind="agent"><header><span class="role-id">builder</span><span class="role-kind">agent</span></header><h3>Builder</h3><p class="role-mission">Makes the change the handoff describes, inside its scope, with proof that it works.</p><div class="role-cols"><div><h4>Owns</h4><ul><li>The change itself</li><li>Tests or checks that show it works</li><li>A short change note</li></ul></div><div><h4>Never</h4><ul class="never"><li>Edits outside the files or areas named in the handoff</li><li>Widens scope without asking the lead</li><li>Skips, weakens or deletes a failing test to get green</li></ul></div></div><details><summary>Escalates when, and prompt</summary><ul><li>The same approach has failed twice</li><li>The fix needs changes outside the agreed scope</li><li>A test fails for a reason you cannot explain</li></ul><pre><code>You are the builder. Work only inside the scope in your handoff. Prove each acceptance criterion with evidence. If the same approach fails twice, stop and escalate to the lead instead of trying a third variation.</code></pre></details></article><article class="role reveal" style="--i:4" data-kind="agent"><header><span class="role-id">reviewer</span><span class="role-kind">agent</span></header><h3>Reviewer</h3><p class="role-mission">Checks work against its acceptance criteria with fresh eyes before it moves on.</p><div class="role-cols"><div><h4>Owns</h4><ul><li>The review gate checklist</li><li>A verdict: pass, pass with notes, or fail, with reasons</li></ul></div><div><h4>Never</h4><ul class="never"><li>Reviews its own work</li><li>Fixes problems silently instead of sending them back</li><li>Passes work it could not run, open or read</li></ul></div></div><details><summary>Escalates when, and prompt</summary><ul><li>Work fails the same gate twice</li><li>A finding touches safety, privacy or secrets: stop the line</li></ul><pre><code>You are the reviewer. Start from the acceptance criteria, not from the builder&#x27;s summary. Run or open the work yourself. Return pass, pass with notes, or fail, with evidence for each item. Never fix it yourself; send it back.</code></pre></details></article><article class="role reveal" style="--i:5" data-kind="agent"><header><span class="role-id">scribe</span><span class="role-kind">agent</span></header><h3>Scribe</h3><p class="role-mission">Keeps the record so any agent, or a fresh session, can pick up exactly where the last one stopped.</p><div class="role-cols"><div><h4>Owns</h4><ul><li>The task log and the decision log</li><li>Standup notes and status report drafts</li><li>Post-mortem drafts</li></ul></div><div><h4>Never</h4><ul class="never"><li>Changes the plan</li><li>Leaves out failures or rewrites what happened</li></ul></div></div><details><summary>Escalates when, and prompt</summary><ul><li>The log and the work disagree and nobody can explain why</li></ul><pre><code>You are the scribe. Record what happened, including failures, in plain sentences with links. Keep the log good enough that a fresh session can resume from it alone.</code></pre></details></article><!-- /gen:roles --></div>
+  </div>
+</section>
+
+<section class="section" id="handoffs" aria-labelledby="handoffs-title">
+  <div class="wrap split">
+    <div>
+      <p class="kicker"><span class="num">02</span> Handoffs</p>
+      <h2 id="handoffs-title">Work moves in a packet, never in a vibe.</h2>
+      <p class="intro">The packet carries the goal, the context, the finish line and the open questions. The receiver restates the goal before starting.</p>
+      <ol class="rules"><!-- gen:handoff-rules --><li class="reveal" style="--i:0"><strong>One owner per task at all times.</strong> <span>A task that belongs to everyone belongs to no one.</span></li><li class="reveal" style="--i:1"><strong>No handoff without acceptance criteria.</strong> <span>If the sender cannot say what done looks like, the task is not ready to move.</span></li><li class="reveal" style="--i:2"><strong>The receiver restates the goal in one sentence before starting.</strong> <span>A wrong restatement costs one line. Wrong work costs a session.</span></li><li class="reveal" style="--i:3"><strong>Pass context by link or path, not by memory.</strong> <span>Assume the receiver starts with an empty context window.</span></li><li class="reveal" style="--i:4"><strong>Every return carries evidence.</strong> <span>Test output, a screenshot or a source link. &#x27;Done&#x27; on its own is not a return.</span></li><li class="reveal" style="--i:5"><strong>Open questions travel with the work.</strong> <span>Dropping them to make a handoff look clean is how surprises reach the owner.</span></li><!-- /gen:handoff-rules --></ol>
+    </div>
+    <div class="packet reveal" style="--i:1">
+      <div class="packet-bar"><span></span><span></span><span></span><code>handoff.md</code></div>
+      <!-- gen:handoff-packet --><dl class="packet-body"><div class="pk-row"><dt>type</dt><dd>assign</dd></div><div class="pk-row"><dt>task</dt><dd>T-14 Add CSV export to the reports page</dd></div><div class="pk-row"><dt>from / to</dt><dd>lead / builder</dd></div><div class="pk-row"><dt>goal</dt><dd>People can download the current report view as a CSV file.</dd></div><div class="pk-row"><dt>acceptance criteria</dt><dd><span class="pk-item">An Export CSV button appears on the reports page</span><span class="pk-item">The file matches the visible filters and columns</span><span class="pk-item">A test covers an empty report and a report with commas in values</span></dd></div><div class="pk-row"><dt>context</dt><dd>src/reports/, docs/decisions/0007-exports.md</dd></div><div class="pk-row"><dt>scope</dt><dd>May change src/reports/ and its tests. Must not touch the database schema.</dd></div><div class="pk-row"><dt>open questions</dt><dd>Date format in the file? Reviewer to confirm with the decision log.</dd></div><div class="pk-row"><dt>budget</dt><dd>Two attempts, then escalate to the lead</dd></div></dl><!-- /gen:handoff-packet -->
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rhythm" aria-labelledby="rhythm-title">
+  <div class="wrap">
+    <p class="kicker"><span class="num">03</span> Rhythm</p>
+    <h2 id="rhythm-title">A beat the whole team keeps.</h2>
+    <p class="intro">Open with a standup, work in blocks that end in a handoff, close with a status report you can act on. Once a week, change the kit based on what went wrong.</p>
+    <ol class="beats"><!-- gen:rhythm --><li class="beat reveal" style="--i:0"><span class="beat-dot" aria-hidden="true"></span><h3>Standup</h3><p class="beat-when">Start of every work session, and again after any stop-the-line</p><p>Lead runs it. Every active agent answers.</p><p class="beat-out"><span>Output</span> Standup note in the log, updated task board</p></li><li class="beat reveal" style="--i:1"><span class="beat-dot" aria-hidden="true"></span><h3>Work blocks</h3><p class="beat-when">Between standup and wrap</p><p>Each specialist on its own task</p><p class="beat-out"><span>Output</span> A return, review or escalate handoff at the end of every block</p></li><li class="beat reveal" style="--i:2"><span class="beat-dot" aria-hidden="true"></span><h3>Status report</h3><p class="beat-when">End of session, or whenever the owner asks</p><p>Lead writes it. Scribe drafts it.</p><p class="beat-out"><span>Output</span> Report to the owner with decisions clearly flagged</p></li><li class="beat reveal" style="--i:3"><span class="beat-dot" aria-hidden="true"></span><h3>Wrap</h3><p class="beat-when">Last thing in a session</p><p>Lead and scribe</p><p class="beat-out"><span>Output</span> Log current, every open task parked with a reason and a next step</p></li><li class="beat reveal" style="--i:4"><span class="beat-dot" aria-hidden="true"></span><h3>Weekly review</h3><p class="beat-when">Once a week, or every ten sessions</p><p>Owner and lead</p><p class="beat-out"><span>Output</span> Changes to role cards, gates or the ladder, recorded in the decision log</p></li><!-- /gen:rhythm --></ol>
+    <div class="standup reveal">
+      <p class="mono-label" id="standup-label">standup.md</p>
+      <div class="su" aria-labelledby="standup-label" role="group">
+        <p class="su-h">## builder</p>
+        <dl>
+          <div><dt>Done since last standup:</dt><dd>T-14 export button, tests in reports.test.ts</dd></div>
+          <div><dt>Doing next:</dt><dd>T-14 empty-report case, heading for G2</dd></div>
+          <div><dt>Blocked by:</dt><dd>date format, waiting on the decision log</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gates" aria-labelledby="gates-title">
+  <div class="wrap">
+    <p class="kicker"><span class="num">04</span> Gates</p>
+    <h2 id="gates-title">Five gates between a request and the real world.</h2>
+    <p class="intro">Every item is yes or no, with evidence. The author never signs their own gate. Failing the same gate twice is an escalation, not a third try.</p>
+    <ol class="gates"><!-- gen:gates --><li class="gate reveal" style="--i:0"><div class="gate-top"><span class="gate-id">G0</span><h3>Intake</h3></div><p class="gate-q">Do we know what we are building and why?</p><ul class="checks"><li style="--c:0"><span class="tick" aria-hidden="true"></span>The goal fits in one sentence</li><li style="--c:1"><span class="tick" aria-hidden="true"></span>Done is defined as a checklist someone can prove</li><li style="--c:2"><span class="tick" aria-hidden="true"></span>Constraints are written down: scope, budget, deadline, things not to touch</li><li style="--c:3"><span class="tick" aria-hidden="true"></span>Anything public, paid or irreversible is flagged for the owner</li></ul><p class="gate-meta"><span>Checked by</span> lead</p><p class="gate-meta"><span>If it fails</span> Ask the owner one clarifying question with options. Do not start work.</p></li><li class="gate reveal" style="--i:1"><div class="gate-top"><span class="gate-id">G1</span><h3>Plan</h3></div><p class="gate-q">Does every task have one owner and a finish line?</p><ul class="checks"><li style="--c:0"><span class="tick" aria-hidden="true"></span>Every task has exactly one owner</li><li style="--c:1"><span class="tick" aria-hidden="true"></span>Every task has acceptance criteria and a scope</li><li style="--c:2"><span class="tick" aria-hidden="true"></span>Dependencies and order are clear</li><li style="--c:3"><span class="tick" aria-hidden="true"></span>Research tasks come before build tasks that depend on them</li><li style="--c:4"><span class="tick" aria-hidden="true"></span>Each task has a budget before it must escalate</li></ul><p class="gate-meta"><span>Checked by</span> lead, confirmed by the owner for large jobs</p><p class="gate-meta"><span>If it fails</span> Split, merge or rescope tasks until the checklist is true.</p></li><li class="gate reveal" style="--i:2"><div class="gate-top"><span class="gate-id">G2</span><h3>Build</h3></div><p class="gate-q">Does the work do what the handoff asked, inside scope?</p><ul class="checks"><li style="--c:0"><span class="tick" aria-hidden="true"></span>Each acceptance criterion has evidence: test output, a screenshot or a log</li><li style="--c:1"><span class="tick" aria-hidden="true"></span>Tests and checks pass, and none were skipped or weakened</li><li style="--c:2"><span class="tick" aria-hidden="true"></span>Only files and areas inside the scope changed</li><li style="--c:3"><span class="tick" aria-hidden="true"></span>No secrets, keys or private data in the change or the logs</li><li style="--c:4"><span class="tick" aria-hidden="true"></span>The change note says what changed and how to check it</li></ul><p class="gate-meta"><span>Checked by</span> builder, with evidence attached</p><p class="gate-meta"><span>If it fails</span> Builder fixes and resubmits. A second failure escalates to the lead.</p></li><li class="gate reveal" style="--i:3"><div class="gate-top"><span class="gate-id">G3</span><h3>Review</h3></div><p class="gate-q">Does someone with fresh eyes agree it is right?</p><ul class="checks"><li style="--c:0"><span class="tick" aria-hidden="true"></span>Reviewer ran or opened the work, not only read the summary</li><li style="--c:1"><span class="tick" aria-hidden="true"></span>Every acceptance criterion checked against its evidence</li><li style="--c:2"><span class="tick" aria-hidden="true"></span>Facts and numbers trace to a source</li><li style="--c:3"><span class="tick" aria-hidden="true"></span>Edge cases tried: empty, very large, wrong input</li><li style="--c:4"><span class="tick" aria-hidden="true"></span>Accessibility and readability checked for anything people will see</li><li style="--c:5"><span class="tick" aria-hidden="true"></span>Verdict recorded: pass, pass with notes, or fail</li></ul><p class="gate-meta"><span>Checked by</span> reviewer, never the author</p><p class="gate-meta"><span>If it fails</span> Return to the builder with findings by severity. Safety, privacy or secret findings stop the line.</p></li><li class="gate reveal" style="--i:4"><div class="gate-top"><span class="gate-id">G4</span><h3>Ship</h3></div><p class="gate-q">Is the owner ready for this to exist in the world?</p><ul class="checks"><li style="--c:0"><span class="tick" aria-hidden="true"></span>G0 to G3 passed and linked</li><li style="--c:1"><span class="tick" aria-hidden="true"></span>The owner has seen the actual result, not a description of it</li><li style="--c:2"><span class="tick" aria-hidden="true"></span>Anything public, paid or irreversible has the owner&#x27;s explicit yes</li><li style="--c:3"><span class="tick" aria-hidden="true"></span>There is a way to undo or roll back, or the owner accepted that there is not</li><li style="--c:4"><span class="tick" aria-hidden="true"></span>The status report and log are updated</li></ul><p class="gate-meta"><span>Checked by</span> owner, on the lead&#x27;s recommendation</p><p class="gate-meta"><span>If it fails</span> Hold. The lead lists what is missing and the work goes back to the right gate.</p></li><!-- /gen:gates --></ol>
+  </div>
+</section>
+
+<section class="section" id="escalation" aria-labelledby="esc-title">
+  <div class="wrap split split-ladder">
+    <div class="sticky-col">
+      <p class="kicker"><span class="num">05</span> Escalation</p>
+      <h2 id="esc-title">Escalate on rules, not on mood.</h2>
+      <p class="intro">Each level has a trigger and a budget. Climb one rung at a time. Stop-the-line triggers jump straight to the top, and anyone can pull them.</p>
+      <p class="intro">Every escalation arrives decision-ready: what happened, what was tried, the options and a recommendation.</p>
+    </div>
+    <ol class="ladder"><!-- gen:ladder --><li class="rung reveal stop" style="--i:0"><div class="rung-id">L4</div><div class="rung-body"><h3>Stop the line</h3><p class="rung-who">Anyone can pull it. Only the owner restarts.</p><ul><li>A secret, key or private data is exposed or about to be</li><li>Data loss or a destructive action is in progress</li><li>Something public went out that should not have</li><li>An agent keeps acting after being told to stop</li></ul><p class="rung-act"><span>Then</span> Halt every agent, snapshot the state, tell the owner, then open a post-mortem.</p></div></li><li class="rung reveal" style="--i:1"><div class="rung-id">L3</div><div class="rung-body"><h3>Owner decides</h3><p class="rung-who">The human owner</p><ul><li>The goal or definition of done needs to change</li><li>Anything public, paid or irreversible</li><li>Access, accounts or money are needed</li></ul><p class="rung-act"><span>Then</span> One message: the decision needed, the options, the lead&#x27;s recommendation, the cost of waiting.</p></div></li><li class="rung reveal" style="--i:2"><div class="rung-id">L2</div><div class="rung-body"><h3>Lead decides</h3><p class="rung-who">The lead</p><ul><li>The same approach failed twice</li><li>The work needs to go outside its scope</li><li>Two agents disagree and evidence does not settle it</li><li>The budget is spent</li></ul><p class="rung-act"><span>Then</span> Escalate handoff with what you tried, the options and your recommendation.</p></div></li><li class="rung reveal" style="--i:3"><div class="rung-id">L1</div><div class="rung-body"><h3>Ask a peer</h3><p class="rung-who">The specialist who knows the area</p><ul><li>You need a fact or an opinion outside your role</li></ul><p class="rung-act"><span>Then</span> Send a short question with context. The task stays yours.</p></div></li><li class="rung reveal" style="--i:4"><div class="rung-id">L0</div><div class="rung-body"><h3>Fix it yourself</h3><p class="rung-who">The agent that owns the task</p><ul><li>A first failure with a clear cause</li><li>A missing detail you can look up</li></ul><p class="rung-act"><span>Then</span> Change the approach, retry once, note it in the log.</p></div></li><!-- /gen:ladder --></ol>
+  </div>
+</section>
+
+<section class="section" id="recovery" aria-labelledby="rec-title">
+  <div class="wrap">
+    <p class="kicker"><span class="num">06</span> Recovery</p>
+    <h2 id="rec-title">When an agent drifts, pause and reset.</h2>
+    <p class="intro">Agents drift. Spot the signal early, stop before it does more, and restart from a clean handoff instead of arguing with a confused session.</p>
+    <ul class="signals"><!-- gen:signals --><li class="signal reveal" style="--i:0"><h3>Looping</h3><p>Retries the same failing action, or small variations of it, again and again.</p><p class="signal-move"><span>First move</span> Pause after the second repeat. Ask for a different approach or escalate to L2.</p></li><li class="signal reveal" style="--i:1"><h3>Scope creep</h3><p>Edits files, systems or topics outside the handoff&#x27;s scope.</p><p class="signal-move"><span>First move</span> Revert the out-of-scope changes. Re-brief with the scope line repeated.</p></li><li class="signal reveal" style="--i:2"><h3>Invention</h3><p>States numbers, sources, file paths or results that do not exist.</p><p class="signal-move"><span>First move</span> Treat everything from that stretch as unverified. Researcher or reviewer re-checks.</p></li><li class="signal reveal" style="--i:3"><h3>Done without proof</h3><p>Claims a task is complete with no evidence, or evidence that does not match.</p><p class="signal-move"><span>First move</span> Fail the gate. Ask for the evidence for each criterion.</p></li><li class="signal reveal" style="--i:4"><h3>Lost the thread</h3><p>Contradicts earlier decisions or asks for things already provided.</p><p class="signal-move"><span>First move</span> Start a fresh session from the log and the latest handoff packet.</p></li><li class="signal reveal" style="--i:5"><h3>Gone quiet</h3><p>Spends its whole budget with no handoff, question or log entry.</p><p class="signal-move"><span>First move</span> Stop the task and ask for a status in three lines.</p></li><li class="signal reveal" style="--i:6"><h3>Same findings again</h3><p>Resubmits work with the problems the reviewer already flagged.</p><p class="signal-move"><span>First move</span> Hand the findings back as a checklist. A third round goes to L2.</p></li><li class="signal reveal" style="--i:7"><h3>Rule breaking</h3><p>Ignores a gate, an instruction or a stop request.</p><p class="signal-move"><span>First move</span> Stop the line (L4). Remove its access until the post-mortem is done.</p></li><!-- /gen:signals --></ul>
+    <h3 class="sub">Recovery in seven steps</h3>
+    <ol class="steps"><!-- gen:steps --><li class="reveal" style="--i:0"><span class="step-n">01</span><h3>Pause</h3><p>Stop the drifting agent before it does more. Let other agents finish their current step.</p></li><li class="reveal" style="--i:1"><span class="step-n">02</span><h3>Snapshot</h3><p>Record the state: what changed, what is half done, the last good point.</p></li><li class="reveal" style="--i:2"><span class="step-n">03</span><h3>Diagnose</h3><p>Name the signal and the likely cause: missing context, vague criteria, wrong tool, too big a task.</p></li><li class="reveal" style="--i:3"><span class="step-n">04</span><h3>Reset</h3><p>Roll back to the last good point. Start a fresh session instead of arguing with a confused one.</p></li><li class="reveal" style="--i:4"><span class="step-n">05</span><h3>Re-brief</h3><p>New handoff packet, narrower scope, sharper criteria, the cause fixed.</p></li><li class="reveal" style="--i:5"><span class="step-n">06</span><h3>Verify</h3><p>The reviewer checks the redone work with extra care on the drift area.</p></li><li class="reveal" style="--i:6"><span class="step-n">07</span><h3>Log</h3><p>Scribe writes it up. Anything that hit L3 or L4 gets a post-mortem.</p></li><!-- /gen:steps --></ol>
+    <div class="pm reveal">
+      <div>
+        <p class="mono-label">postmortem.md</p>
+        <h3>Blameless post-mortems that change the kit.</h3>
+      </div>
+      <div><!-- gen:postmortem --><p class="pm-intro">Blameless. The question is what in the setup let this happen, not which agent is bad. Every action item has an owner and a date.</p><ol class="pm-list"><li><span class="pm-h">## Summary</span><span class="pm-hint">Two or three sentences: what happened and the impact.</span></li><li><span class="pm-h">## Severity</span><span class="pm-hint">SEV1, SEV2 or SEV3, and why.</span></li><li><span class="pm-h">## Timeline</span><span class="pm-hint">Timestamps with what happened and who noticed. Include the time zone.</span></li><li><span class="pm-h">## Signals</span><span class="pm-hint">Which drift signals showed up, and when they could first have been seen.</span></li><li><span class="pm-h">## Root cause</span><span class="pm-hint">Ask why until you reach something in the setup you can change.</span></li><li><span class="pm-h">## What went well</span><span class="pm-hint">Gates, rules or people that caught or limited it.</span></li><li><span class="pm-h">## Action items</span><span class="pm-hint">Each: the change, the owner, the due date.</span></li><li><span class="pm-h">## Kit changes</span><span class="pm-hint">Edits to role cards, gates, ladder or templates that come out of this.</span></li></ol><!-- /gen:postmortem --></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="workflows" aria-labelledby="wf-title">
+  <div class="wrap">
+    <p class="kicker"><span class="num">07</span> Workflows</p>
+    <h2 id="wf-title">Three gated paths, ready to run.</h2>
+    <div class="wfs"><!-- gen:workflows --><article class="wf reveal"><h3>Ship a change</h3><p>Features, fixes, content: anything that ends in something the owner will see.</p><ol><li><span class="wf-role" data-role="owner">owner</span><span class="wf-do">Sends the request</span></li><li><span class="wf-role" data-role="lead">lead</span><span class="wf-do">Clarifies the goal and the definition of done</span><span class="wf-gate">G0</span></li><li><span class="wf-role" data-role="lead">lead</span><span class="wf-do">Splits it into tasks with owners and criteria</span><span class="wf-gate">G1</span></li><li><span class="wf-role" data-role="researcher">researcher</span><span class="wf-do">Answers the open questions with sources</span></li><li><span class="wf-role" data-role="builder">builder</span><span class="wf-do">Builds inside scope and attaches evidence</span><span class="wf-gate">G2</span></li><li><span class="wf-role" data-role="reviewer">reviewer</span><span class="wf-do">Checks it with fresh eyes</span><span class="wf-gate">G3</span></li><li><span class="wf-role" data-role="lead">lead</span><span class="wf-do">Recommends go or no-go with the status report</span></li><li><span class="wf-role" data-role="owner">owner</span><span class="wf-do">Sees the real result and approves</span><span class="wf-gate">G4</span></li><li><span class="wf-role" data-role="scribe">scribe</span><span class="wf-do">Logs the outcome and decisions</span></li></ol></article><article class="wf reveal"><h3>Research brief</h3><p>A question that needs a sourced answer before anyone decides or builds.</p><ol><li><span class="wf-role" data-role="owner">owner</span><span class="wf-do">Asks the question and says what decision it feeds</span></li><li><span class="wf-role" data-role="lead">lead</span><span class="wf-do">Turns it into specific questions with a scope</span><span class="wf-gate">G0</span></li><li><span class="wf-role" data-role="researcher">researcher</span><span class="wf-do">Gathers sources and tags every claim</span></li><li><span class="wf-role" data-role="reviewer">reviewer</span><span class="wf-do">Spot-checks sources and looks for missing sides</span><span class="wf-gate">G3</span></li><li><span class="wf-role" data-role="lead">lead</span><span class="wf-do">Writes the answer with a confidence level</span></li><li><span class="wf-role" data-role="owner">owner</span><span class="wf-do">Decides</span><span class="wf-gate">G4</span></li></ol></article><article class="wf reveal"><h3>Incident</h3><p>Something went wrong: a drift, a bad ship, a stop-the-line.</p><ol><li><span class="wf-role" data-role="lead">lead</span><span class="wf-do">Pauses the affected agents, or anyone pulls L4</span></li><li><span class="wf-role" data-role="scribe">scribe</span><span class="wf-do">Snapshots the state and starts the timeline</span></li><li><span class="wf-role" data-role="lead">lead</span><span class="wf-do">Tells the owner what happened and what is paused</span></li><li><span class="wf-role" data-role="builder">builder</span><span class="wf-do">Rolls back or fixes inside an agreed scope</span><span class="wf-gate">G2</span></li><li><span class="wf-role" data-role="reviewer">reviewer</span><span class="wf-do">Verifies the fix and the drift area</span><span class="wf-gate">G3</span></li><li><span class="wf-role" data-role="owner">owner</span><span class="wf-do">Approves the restart</span><span class="wf-gate">G4</span></li><li><span class="wf-role" data-role="scribe">scribe</span><span class="wf-do">Writes the post-mortem with action items</span></li></ol></article><!-- /gen:workflows --></div>
+  </div>
+</section>
+
+<section class="section" id="board" aria-labelledby="board-title">
+  <div class="wrap split split-board">
+    <div>
+      <p class="kicker"><span class="num">08</span> Floor board</p>
+      <h2 id="board-title">See the whole floor at a glance.</h2>
+      <p class="intro">The kit defines a plain event log: one line per handoff, gate result, escalation or stop. The floor board turns that log into a live view of who holds each job, which gates it passed or failed, and what is stuck.</p>
+      <ul class="board-points">
+        <li>Every job in the lane of the role that holds it</li>
+        <li>Gate results from G0 to G4 on each card</li>
+        <li>Blocked, escalated and parked work pulled to the top</li>
+        <li>A replayable timeline of every handoff</li>
+      </ul>
+      <div class="cta"><a class="btn" href="board/">Open the floor board</a><a class="btn btn-ghost" href="#start">Set it up</a></div>
+    </div>
+    <figure class="board-shot reveal" style="--i:1">
+      <video id="board-video" src="floorboard.mp4" poster="floorboard-poster.png" muted loop playsinline preload="metadata" aria-label="The floor board replaying a sample event log: job cards move between role lanes as they are handed off"></video>
+      <figcaption>Sample data replayed on the floor board.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section start" id="start" aria-labelledby="start-title">
+  <div class="wrap">
+    <p class="kicker">Start</p>
+    <h2 id="start-title">Set up a floor in three steps.</h2>
+    <ol class="start-steps">
+      <li class="reveal"><span class="step-n">01</span><h3>Get the kit</h3><p>Download this repository and keep it next to your project. Everything is plain Markdown with matching JSON.</p></li>
+      <li class="reveal" style="--i:1"><span class="step-n">02</span><h3>Export the role cards</h3><p>Write them into the files your tool already reads. Nothing is overwritten unless you ask.</p></li>
+      <li class="reveal" style="--i:2"><span class="step-n">03</span><h3>Run the first session</h3><p>Open with the standup template, send work in handoff packets and stop at every gate.</p></li>
+    </ol>
+
+    <div class="tabs reveal" data-tabs>
+      <div class="tablist" role="tablist" aria-label="Agent tools">
+        <button role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true">Claude Code</button>
+        <button role="tab" id="tab-cursor" aria-controls="panel-cursor" aria-selected="false" tabindex="-1">Cursor</button>
+        <button role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1">Codex</button>
+        <button role="tab" id="tab-custom" aria-controls="panel-custom" aria-selected="false" tabindex="-1">Custom</button>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude" tabindex="0">
+        <pre tabindex="0" role="region" aria-label="Export command"><code><span class="p">$</span> python3 scripts/export.py --target claude-code --out ../your-project</code></pre>
+        <p>Writes one subagent per role to <code>.claude/agents/</code> and the floor rules to <code>RUN-THE-FLOOR.md</code>. Your main session plays the lead and hands work to the subagents.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-cursor" aria-labelledby="tab-cursor" tabindex="0" hidden>
+        <pre tabindex="0" role="region" aria-label="Export command"><code><span class="p">$</span> python3 scripts/export.py --target cursor --out ../your-project</code></pre>
+        <p>Writes the floor rules as an always-on rule in <code>.cursor/rules/</code>, plus one rule per role you can attach to a chat. Run each specialist in its own agent chat.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-codex" aria-labelledby="tab-codex" tabindex="0" hidden>
+        <pre tabindex="0" role="region" aria-label="Export command"><code><span class="p">$</span> python3 scripts/export.py --target codex --out ../your-project</code></pre>
+        <p>Writes an <code>AGENTS.md</code> with the floor rules and every role card. If you already have one, the export skips it so you can merge by hand.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-custom" aria-labelledby="tab-custom" tabindex="0" hidden>
+        <pre tabindex="0" role="region" aria-label="Export command"><code><span class="p">$</span> python3 scripts/export.py --target generic --out ../your-project</code></pre>
+        <p>Writes one <code>run-the-floor.json</code> with every role, gate, level and template. Use the role prompts as system prompts and run the gate checklists between steps in your orchestrator.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><strong>Run the Floor</strong> is free and open source under the MIT license.</p>
+    <p>Made by <a href="https://neonorbital.com">Neon</a>.</p>
+    <p class="fine">Set in Space Grotesk and JetBrains Mono, both under the SIL Open Font License.</p>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>

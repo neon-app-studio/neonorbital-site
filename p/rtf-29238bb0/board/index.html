@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor board: Run the Floor</title>
+<meta name="description" content="A live view of a Run the Floor event log: who holds each job, which gates passed or failed, what is stuck or escalated, and every handoff in order.">
+<meta name="theme-color" content="#07090b">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/JetBrainsMono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="board.css">
+</head>
+<body class="board-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap wide top-in">
+    <a class="brand" href="../" aria-label="Run the Floor guide">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M7 16.5 12 7.5l5 9"/><circle cx="12" cy="7.5" r="1.8"/></svg>
+      <span>Run the Floor</span>
+    </a>
+    <span class="crumb" aria-hidden="true">/</span>
+    <span class="crumb-here">Floor board</span>
+    <a class="btn btn-sm btn-ghost top-guide" href="../">Read the guide</a>
+  </div>
+</header>
+
+<main id="main" class="wrap wide">
+  <div class="b-head">
+    <div>
+      <h1 class="b-title">Floor board</h1>
+      <p class="b-sub">Who holds each job, which gates it passed, what is stuck, and every handoff in order. Built from an event log.</p>
+    </div>
+    <div class="b-meta">
+      <span class="pill pill-sample" id="sample-pill" hidden>Sample data</span>
+      <span class="pill" id="live-pill"><span class="live-dot" aria-hidden="true"></span><span id="live-text">Static file</span></span>
+    </div>
+  </div>
+  <p class="b-logtitle"><span class="mono-label">log</span> <span id="log-title">Loading</span></p>
+
+  <section class="controls" aria-label="Replay controls">
+    <button class="btn play" id="play" type="button" aria-pressed="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true" class="i-play"><path d="M4 2.5v11l9-5.5z"/></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true" class="i-pause"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>
+      <span id="play-label">Replay</span>
+    </button>
+    <div class="scrub">
+      <label for="step" class="sr-only">Event in the log</label>
+      <input type="range" id="step" min="0" max="0" value="0" step="1">
+      <div class="now-row">
+        <span class="now-count" id="now-count">Event 0 of 0</span>
+        <span class="now-time" id="now-time"></span>
+      </div>
+    </div>
+    <p class="now-text" id="now-text" aria-live="polite"></p>
+  </section>
+
+  <div class="stopbar" id="stopbar" role="status" hidden>
+    <strong>Line stopped.</strong> <span id="stop-note"></span>
+  </div>
+
+  <ul class="stats" aria-label="Jobs by status at this point in the log">
+    <li data-s="active"><span class="stat-n" id="n-active">0</span><span class="stat-l">Active</span></li>
+    <li data-s="blocked"><span class="stat-n" id="n-blocked">0</span><span class="stat-l">Blocked</span></li>
+    <li data-s="escalated"><span class="stat-n" id="n-escalated">0</span><span class="stat-l">Escalated</span></li>
+    <li data-s="parked"><span class="stat-n" id="n-parked">0</span><span class="stat-l">Parked</span></li>
+    <li data-s="shipped"><span class="stat-n" id="n-shipped">0</span><span class="stat-l">Shipped</span></li>
+  </ul>
+
+  <h2 class="sr-only">Who holds each job</h2>
+  <div class="lanes" id="lanes"></div>
+
+  <div class="lower">
+    <section class="panel-b" aria-labelledby="att-title">
+      <div class="panel-h"><h2 id="att-title">Needs attention</h2><span class="count" id="att-count">0</span></div>
+      <ul class="attention" id="attention"></ul>
+    </section>
+    <section class="panel-b" aria-labelledby="tl-title">
+      <div class="panel-h">
+        <h2 id="tl-title">Timeline</h2>
+        <div class="filters" role="group" aria-label="Show in timeline">
+          <button type="button" class="chip-btn" data-f="all" aria-pressed="true">All</button>
+          <button type="button" class="chip-btn" data-f="handoff" aria-pressed="false">Handoffs</button>
+          <button type="button" class="chip-btn" data-f="gate" aria-pressed="false">Gates</button>
+          <button type="button" class="chip-btn" data-f="esc" aria-pressed="false">Escalations</button>
+        </div>
+      </div>
+      <ol class="timeline" id="timeline" reversed tabindex="0" aria-label="Events, newest first"></ol>
+    </section>
+  </div>
+
+  <section class="howto" aria-labelledby="howto-title">
+    <h2 id="howto-title">Use it with your own log</h2>
+    <ol>
+      <li>Have your agents append events to a <code>.jsonl</code> file in the format from <code>kit/08-events/events.md</code>.</li>
+      <li>Run <code>python3 scripts/floorboard.py your-log.jsonl --watch</code> to keep <code>data.js</code> and <code>data.json</code> current.</li>
+      <li>Serve the <code>docs/</code> folder, for example with <code>python3 -m http.server -d docs</code>, and open <code>/board/</code>. The board checks for new events every five seconds.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap wide foot-in">
+    <p><strong>Run the Floor</strong> is free and open source under the MIT license.</p>
+    <p>Made by <a href="https://neonorbital.com">Neon</a>.</p>
+    <p class="fine" id="sample-note">The jobs and events shown here are sample data made up to demonstrate the format.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="board.js" defer></script>
+</body>
+</html>
