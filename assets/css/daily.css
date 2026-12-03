@@ -108,6 +108,7 @@
  .nd-right{order:2}
  .nd-feat{grid-template-columns:1fr}
  .nd-card{display:grid;grid-template-columns:120px 1fr;gap:0 14px}
+ .nd-card:not(:has(.nd-img)){grid-template-columns:1fr}
  .nd-card .nd-img{aspect-ratio:1/1;margin:0;grid-row:span 4}
  .nd-card .nd-cap{display:none}
  .nd-lead-cols{grid-template-columns:1fr}
