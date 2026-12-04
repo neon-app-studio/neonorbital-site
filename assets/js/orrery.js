@@ -33,7 +33,7 @@ el("path",{d:tk,class:"f"},PL);
 for(let a=0;a<360;a+=30){const d=a*Math.PI/180,[x,y]=P(275,d);el("text",{x:f(x),y:f(y+3.5),class:"nu","text-anchor":"middle"},PL).textContent=a+"°"}
 for(let a=0;a<4;a++){const d=a*Math.PI/4,[x1,y1]=P(64,d),[x2,y2]=P(262,d),[x3,y3]=P(64,d+Math.PI),[x4,y4]=P(262,d+Math.PI);el("path",{d:`M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}M${f(x3)} ${f(y3)}L${f(x4)} ${f(y4)}`,class:"d"},PL)}
 /* bodies: label, small-caps rest, count, orbit radius, size, moons, kind, accent, section */
-const D=[["A","PPS","3",96,14,3,"m","#5f8173","#built-h"],["P","LANNERS","4",138,15,4,"m","#4b5b79","planners.html"],["S","INGLES","8",180,15.5,8,"m","#6e4a62","#music-h"],["E","TSY SHOP","301",222,15,0,"r","#a3645a","#gal-h"],["SHEEN","","",262,14,0,"c","#b08d52","#sheen-home-h"]];
+const D=[["A","PPS","3",96,14,3,"m","#5f8173","#built-h"],["P","LANNERS","4",138,15,4,"m","#4b5b79","planners.html"],["S","INGLES","8",180,15.5,8,"m","#6e4a62","#music-h"],["D","ESIGNS","1",201,12,1,"m","#3d6d74","designs/"],["E","TSY SHOP","301",222,15,0,"r","#a3645a","#gal-h"],["N","EWSLETTER","2",242,12,2,"m","#7a5c3e","newsletter.html"],["SHEEN","","",262,14,0,"c","#b08d52","#sheen-home-h"]];
 D.forEach(d=>el("path",{d:ell(d[3]),class:"t"},PL));
 /* sun on its column */
 const SY=-22;el("path",{d:`M-3 0V${SY}M3 0V${SY}`,class:"h"},S);el("path",{d:`M-3 0h6V${SY}h-6z`,class:"bs"},S);
@@ -60,7 +60,7 @@ D.forEach((d,i)=>{
  el("circle",{r:r+16,class:"hit"},g);
  R.push({g,stem,sh,ms,mb,mf,t,arm:el("line",{class:"bl"},AR),a:d[3],r,id:d[8],w:Math.pow(96/d[3],1.5),L:(d[0]+d[1]).length*.82+d[2].length*.62+(d[2]?.4:0),front:1});
 });
-const PH=[205,320,128,250,30].map(x=>x*Math.PI/180),ST=22;
+const PH=[205,320,128,168,250,8,30].map(x=>x*Math.PI/180),ST=22;
 function draw(p){
  const a0=p*TAU*.9;G.forEach((g,i)=>{g.a=i?-(40/g.N)*(a0-g.phi)+g.phi+Math.PI+Math.PI/g.N:a0;const rs=`rotate(${f(g.a*180/Math.PI)})`;g.r.setAttribute("transform",rs);g.r2.setAttribute("transform",rs)});
  R.forEach((b,i)=>{
@@ -72,11 +72,13 @@ function draw(p){
  b.ms.forEach((m,j)=>{const a=j*TAU/b.ms.length+th*2.5,mx=(b.r+10)*Math.cos(a),my=(b.r+10)*K*Math.sin(a);m.setAttribute("cx",f(mx));m.setAttribute("cy",f(my));const w=my>0?b.mf:b.mb;if(m.parentNode!==w)w.appendChild(m)});
  b.X=x;b.Y=by});
  const fs=parseFloat(getComputedStyle(R[0].t).fontSize)||17,boxes=[[-62,SY-62,62,SY+60]];
+ const rim=(bx)=>{let pen=0;for(const x of [bx[0],bx[2]])for(const y of [bx[1],bx[3]]){const nx=x/270,ny=y/(270*K),d=nx*nx+ny*ny;if(d>1)pen+=(d-1)*12000}return pen};
  R.forEach(b=>{const w=b.L*fs*.86,hh=fs,gap=b.r+(b.ms.length?16:13),c=[[0,-gap],[0,gap+hh*.8],[gap+w/2+4,hh*.35],[-gap-w/2-4,hh*.35]],cur=b.k||0;
   const order=[cur,...[0,1,2,3].filter(q=>q!=cur)];let best=cur,bs=1e9;
-  for(const q of order){const[dx,dy]=c[q],l=b.X+dx-w/2,t=b.Y+dy-hh*.8,bx=[l,t,l+w,t+hh];let s=0;for(const z of boxes){const ox=Math.min(bx[2],z[2])-Math.max(bx[0],z[0]),oy=Math.min(bx[3],z[3])-Math.max(bx[1],z[1]);if(ox>0&&oy>0)s+=ox*oy}if(s<bs-40){bs=s;best=q}if(!s)break}
+  for(const q of order){const[dx,dy]=c[q],l=b.X+dx-w/2,t=b.Y+dy-hh*.8,bx=[l,t,l+w,t+hh];let s=rim(bx);for(const z of boxes){const ox=Math.min(bx[2],z[2])-Math.max(bx[0],z[0]),oy=Math.min(bx[3],z[3])-Math.max(bx[1],z[1]);if(ox>0&&oy>0)s+=ox*oy}if(s<bs-40){bs=s;best=q}if(!s)break}
   b.k=best;const[dx,dy]=c[best],l=b.X+dx-w/2,t=b.Y+dy-hh*.8;boxes.push([l,t,l+w,t+hh]);b.t.style.transform=`translate(${f(dx)}px,${f(dy)}px)`})
 }
+
 const H=document.getElementById("orr-hero");let cur=0,tgt=0,last=0,raf=0,idle=0,seen=1;
 /* idle drift: about one inner orbit per 80 s, one drive-wheel turn per 110 s; scroll adds on top */
 const prog=()=>{const r=H.getBoundingClientRect(),span=H.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/span))+Math.max(0,(-r.top-span)/innerHeight)*.25};

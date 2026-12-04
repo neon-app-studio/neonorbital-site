@@ -30,7 +30,7 @@
 .o .b.on .rt{opacity:1}
 .o .hit{fill:transparent;stroke:none}
 .orr-cap{font:italic 400 .76rem/1.4 var(--serif);color:var(--muted);text-align:center;margin:6px 0 0}
-.orr-idx{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #a9864c;border-bottom:1px solid #a9864c;list-style:none;padding:0;margin:8px 0 0}
+.orr-idx{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid #a9864c;border-bottom:1px solid #a9864c;list-style:none;padding:0;margin:8px 0 0}
 .orr-idx li+li{border-left:1px solid rgba(169,134,76,.4)}
 .orr-idx a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 2px 8px;text-decoration:none;color:var(--ink);min-width:44px}
 .orr-idx b{font:italic 400 1.12rem/1 var(--serif);display:flex;align-items:center;gap:5px}
@@ -49,3 +49,10 @@
  .orr-lede,.orr-plate{grid-row:1}.orr svg.o{width:112%;margin:0 -10% 0 -2%;max-height:74svh}
  .orr-idx{grid-column:1/-1}.orr-idx b{font-size:1.6rem}.orr-idx small{font-size:.66rem}.orr-idx a{padding:13px 4px 12px;gap:8px}
  .o .lb{font-size:13px}.o .lb .hl{stroke-width:6px}.o .nu{font-size:8.5px}}
+
+@media (max-width:899px){
+ .orr-idx{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .orr-idx small{font-size:.42rem;letter-spacing:.02em}
+ .orr-idx b{font-size:.92rem}
+ .orr-idx a{padding:8px 1px 7px;min-width:0}
+}
