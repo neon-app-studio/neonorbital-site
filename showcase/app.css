@@ -357,8 +357,9 @@ body.listen-open{position:fixed;left:0;right:0;width:100%}
 .dgn span{display:block;padding:10px 12px;font-size:11px;letter-spacing:.08em;color:var(--tx3);border-top:1px solid var(--line)}
 .dgn b{color:var(--tx);font-weight:600;margin-right:6px}
 .dgn a:hover,.dgn a:focus-visible{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 0 18px rgba(34,211,238,.25)}
-.dg-body .kv{align-self:start}
-@media (max-width:1000px){.dg-body{grid-template-columns:repeat(2,minmax(0,1fr))}.dg-body .kv{grid-column:1/-1;align-self:start}}
+.dg-body .kv{grid-column:3;grid-row:1 / span 2;align-self:start}
+.p-designs .kv li>span{white-space:nowrap;flex:0 0 auto}
+@media (max-width:1000px){.dg-body{grid-template-columns:repeat(2,minmax(0,1fr))}.dg-body .kv{grid-column:1/-1;grid-row:auto;align-self:start}}
 .dgn li{display:flex;align-self:stretch}
 .dgn a{flex:1;display:flex;flex-direction:column}
 .dgn span{margin-top:auto}

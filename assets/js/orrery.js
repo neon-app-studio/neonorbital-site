@@ -33,7 +33,7 @@ el("path",{d:tk,class:"f"},PL);
 for(let a=0;a<360;a+=30){const d=a*Math.PI/180,[x,y]=P(275,d);el("text",{x:f(x),y:f(y+3.5),class:"nu","text-anchor":"middle"},PL).textContent=a+"°"}
 for(let a=0;a<4;a++){const d=a*Math.PI/4,[x1,y1]=P(64,d),[x2,y2]=P(262,d),[x3,y3]=P(64,d+Math.PI),[x4,y4]=P(262,d+Math.PI);el("path",{d:`M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}M${f(x3)} ${f(y3)}L${f(x4)} ${f(y4)}`,class:"d"},PL)}
 /* bodies: label, small-caps rest, count, orbit radius, size, moons, kind, accent, section */
-const D=[["A","PPS","3",96,14,3,"m","#5f8173","#built-h"],["P","LANNERS","10",138,15,10,"m","#4b5b79","planners.html"],["S","INGLES","8",180,15.5,8,"m","#6e4a62","#music-h"],["D","ESIGNS","2",201,12,2,"m","#3d6d74","designs/"],["E","TSY SHOP","357",222,15,0,"r","#a3645a","#gal-h"],["N","EWSLETTERS","77",242,12,0,"m","#7a5c3e","newsletter.html"],["SHEEN","","",262,14,0,"c","#b08d52","#sheen-home-h"]];
+const D=[["A","PPS","3",96,14,3,"m","#5f8173","#built-h"],["P","LANNERS","10",138,15,10,"m","#4b5b79","planners.html"],["S","INGLES","8",180,15.5,8,"m","#6e4a62","#music-h"],["D","ESIGNS","4",201,12,4,"m","#3d6d74","designs/"],["E","TSY SHOP","357",222,15,0,"r","#a3645a","#gal-h"],["N","EWSLETTERS","77",242,12,0,"m","#7a5c3e","newsletter.html"],["SHEEN","","",262,14,0,"c","#b08d52","#sheen-home-h"]];
 D.forEach(d=>el("path",{d:ell(d[3]),class:"t"},PL));
 /* sun on its column */
 const SY=-22;el("path",{d:`M-3 0V${SY}M3 0V${SY}`,class:"h"},S);el("path",{d:`M-3 0h6V${SY}h-6z`,class:"bs"},S);
