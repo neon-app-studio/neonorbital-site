@@ -868,3 +868,18 @@ p.lead a.link{ text-decoration:underline;text-underline-offset:.18em;text-decora
 .soon-quiet small{color:var(--muted);font-size:.88rem;line-height:1.45;max-width:48ch}
 .soon-quiet .soon-k{font:500 .72rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
 @media (max-width:700px){.soon-quiet{grid-template-columns:1fr;gap:0}}
+
+/* Dec 6: Designs in the studio lists (built list, disciplines, about) */
+.built-row .design-ic{object-fit:contain;background:#0b0b0b;padding:0}
+.pillars.four.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pillars.disc .disc-item .design-media .pic{background:#0b0b0b}
+.pillars.disc .disc-item .design-media .pic img{object-fit:cover;object-position:50% 50%}
+@media (max-width:1100px){
+  .pillars.four.five{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px}
+  .pillars.four.five .disc-item:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"m r" "m p";column-gap:28px;row-gap:0;align-content:center}
+  .pillars.four.five .disc-item:last-child .media{grid-area:m}
+  .pillars.four.five .disc-item:last-child .row{grid-area:r;align-self:end}
+  .pillars.four.five .disc-item:last-child p{grid-area:p;align-self:start}
+}
+@media (max-width:900px){.pillars.four.five{gap:36px 14px}.pillars.four.five .disc-item:last-child{column-gap:14px}}
+@media (min-width:641px) and (max-width:1100px){.pillars.four.five .disc-item:last-child{grid-template-columns:minmax(0,.55fr) minmax(0,1fr)}}
