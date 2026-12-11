@@ -372,3 +372,4 @@ body.listen-open{position:fixed;left:0;right:0;width:100%}
 .cr-l a{display:block}
 .cr-l img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r)}
 @media (max-width:1000px){.cr-body{grid-template-columns:1fr}}
+.cr-r .app-id p.cr-why{margin:10px 0 12px;padding-left:12px;border-left:2px solid var(--line2);color:var(--tx);line-height:1.55}
