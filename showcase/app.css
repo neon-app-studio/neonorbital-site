@@ -365,3 +365,10 @@ body.listen-open{position:fixed;left:0;right:0;width:100%}
 .dgn span{margin-top:auto}
 .dgn img{aspect-ratio:640/858;object-fit:cover}
 .dgn b{display:block;margin:0 0 3px}.dgn span{margin-top:0}
+
+
+/* citerag */
+.cr-body{display:grid;grid-template-columns:7fr 5fr;gap:28px;align-items:center}
+.cr-l a{display:block}
+.cr-l img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r)}
+@media (max-width:1000px){.cr-body{grid-template-columns:1fr}}
