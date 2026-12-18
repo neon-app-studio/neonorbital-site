@@ -71,12 +71,44 @@ function draw(p){
  const fr=y>0;if(fr!==b.front){(fr?F:B).appendChild(b.g);b.front=fr}
  b.ms.forEach((m,j)=>{const a=j*TAU/b.ms.length+th*2.5,mx=(b.r+10)*Math.cos(a),my=(b.r+10)*K*Math.sin(a);m.setAttribute("cx",f(mx));m.setAttribute("cy",f(my));const w=my>0?b.mf:b.mb;if(m.parentNode!==w)w.appendChild(m)});
  b.X=x;b.Y=by});
- const fs=parseFloat(getComputedStyle(R[0].t).fontSize)||17,boxes=[[-62,SY-62,62,SY+60]];
- const rim=(bx)=>{let pen=0;for(const x of [bx[0],bx[2]])for(const y of [bx[1],bx[3]]){const nx=x/270,ny=y/(270*K),d=nx*nx+ny*ny;if(d>1)pen+=(d-1)*12000}return pen};
- R.forEach(b=>{const w=b.L*fs*.86,hh=fs,gap=b.r+(b.ms.length?16:13),c=[[0,-gap],[0,gap+hh*.8],[gap+w/2+4,hh*.35],[-gap-w/2-4,hh*.35]],cur=b.k||0;
-  const order=[cur,...[0,1,2,3].filter(q=>q!=cur)];let best=cur,bs=1e9;
-  for(const q of order){const[dx,dy]=c[q],l=b.X+dx-w/2,t=b.Y+dy-hh*.8,bx=[l,t,l+w,t+hh];let s=rim(bx);for(const z of boxes){const ox=Math.min(bx[2],z[2])-Math.max(bx[0],z[0]),oy=Math.min(bx[3],z[3])-Math.max(bx[1],z[1]);if(ox>0&&oy>0)s+=ox*oy}if(s<bs-40){bs=s;best=q}if(!s)break}
-  b.k=best;const[dx,dy]=c[best],l=b.X+dx-w/2,t=b.Y+dy-hh*.8;boxes.push([l,t,l+w,t+hh]);b.t.style.transform=`translate(${f(dx)}px,${f(dy)}px)`})
+ const boxes=[[-66,SY-66,66,SY+64]],obs=[];
+ R.forEach((b,i)=>{const tx=b.t.querySelector("text:not(.hl)"),bb=tx.getBBox();b.bw=bb.width;b.bh=bb.height;b.bx=bb.x;b.by=bb.y;
+  const rm=b.ms.length?b.r+13:b.r+3;obs.push([b.X-rm,b.Y-b.r-3,b.X+rm,b.Y+b.r+3,i]);
+  if(b.ms.length||b.r>=15){const rr=b.r*(b.ms.length?2.1:1.7);obs.push([b.X-rr,b.Y-rr*K-2,b.X+rr,b.Y+rr*K+2,i])}
+  obs.push([b.X-1.5,b.Y+b.r,b.X+1.5,b.Y+ST+b.r,i])});
+ const area=(a,z)=>{const ox=Math.min(a[2],z[2])-Math.max(a[0],z[0]),oy=Math.min(a[3],z[3])-Math.max(a[1],z[1]);return ox>0&&oy>0?ox*oy:0};
+ const rim=(bx)=>{let pen=0;for(const x of [bx[0],bx[2]])for(const y of [bx[1],bx[3]]){const nx=x/276,ny=y/(276*K),d=nx*nx+ny*ny;if(d>1)pen+=(d-1)*4000}return pen};
+ const PAD=4;
+ const GAPL=7,placed=[];
+ const evalAt=(b,bi,dx,dy,usePlaced)=>{const l=b.X+dx+b.bx,t=b.Y+dy+b.by,bx=[l,t,l+b.bw,t+b.bh],pd=[l-GAPL,t-GAPL,l+b.bw+GAPL,t+b.bh+GAPL];
+  let hard=rim(bx);for(const z of boxes)hard+=area(bx,z)*3;for(const z of obs)hard+=area(bx,z)*3;
+  if(usePlaced)for(const z of placed)hard+=area(pd,z)*3;
+  return {hard,bx,pd}};
+ const cands=(b)=>{
+  const w=b.bw,hh=b.bh,gap=b.r+(b.ms.length?16:13),side=gap+w/2+4,c=[];
+  for(const ex of [0,8,16,26,38,52]){
+   c.push([0,-gap-ex],[0,gap+hh*.8+ex],[side+ex,hh*.32],[-side-ex,hh*.32]);
+   c.push([side*.8+ex,-gap*.75-ex],[-side*.8-ex,-gap*.75-ex],[side*.8+ex,gap*.75+hh*.6+ex],[-side*.8-ex,gap*.75+hh*.6+ex]);
+  }
+  for(const rad of [gap+14,gap+30,gap+48,gap+68])for(let k=0;k<16;k++){const a=k*Math.PI/8;c.push([Math.cos(a)*(rad+w/2*.6),Math.sin(a)*(rad*.8)+hh*.3])}
+  return c};
+ R.forEach((b,bi)=>{
+  const c=cands(b);if(b.kd)c.push(b.kd);
+  let best=null,bs=1e12;
+  c.forEach((d,q)=>{const e=evalAt(b,bi,d[0],d[1],true);const stick=b.kd&&d===b.kd?-3:0;const s=e.hard+q*.35+Math.hypot(d[0],d[1])*.04+stick;if(s<bs-1e-6){bs=s;best={d,e}}});
+  b.pick=best});
+ // relaxation: move any label that still collides, checking against the final positions of all others
+ for(let pass=0;pass<3;pass++){let moved=false;
+  R.forEach((b,bi)=>{
+   const others=R.filter(o=>o!==b).map(o=>o.pick.e.pd);
+   const mine=evalAt(b,bi,b.pick.d[0],b.pick.d[1],false);
+   let conf=0;for(const z of others)conf+=area(mine.pd,z);
+   if(mine.hard<=0&&conf<=0)return;
+   let best=null,bs=1e12;
+   cands(b).forEach((d,q)=>{const e=evalAt(b,bi,d[0],d[1],false);let c2=0;for(const z of others)c2+=area(e.pd,z);const s=(e.hard+c2*3)+q*.35+Math.hypot(d[0],d[1])*.04;if(s<bs-1e-6){bs=s;best={d,e}}});
+   if(best){let c2=0;for(const z of others)c2+=area(best.e.pd,z);if(best.e.hard+c2*3<mine.hard+conf*3-1e-6){b.pick=best;moved=true}}});
+  if(!moved)break}
+ R.forEach(b=>{const[dx,dy]=b.pick.d;b.kd=b.pick.d;b.t.style.transform="translate("+f(dx)+"px,"+f(dy)+"px)"})
 }
 
 const H=document.getElementById("orr-hero");let cur=0,tgt=0,last=0,raf=0,idle=0,seen=1;
