@@ -27,7 +27,7 @@
 <link rel="preload" href="/showcase/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/showcase/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/showcase/app.css?v=20261212c1">
-<style>.p-citerag-second{margin-top:18px}.sn-body{align-items:start}.sn-body .links{margin-top:16px}.queue .hv-note{grid-column:1/-1;font-style:normal;text-transform:none;letter-spacing:0;white-space:normal;color:var(--tx2);font-size:12px;line-height:1.45;padding:2px 0 4px}</style>
+<style>.p-citerag-second{margin-top:18px}.sn-body{align-items:start}.sn-r{display:grid;gap:18px;align-content:start}.sn-anchor{display:block;height:0;scroll-margin-top:96px}@media (max-width:640px){.p-sentinel .ph{flex-wrap:wrap;row-gap:4px}.p-sentinel .ph>span{white-space:nowrap}.p-sentinel .kv li{flex-direction:column;align-items:flex-start;gap:3px}.p-sentinel .kv b{text-align:left}}.sn-body .links{margin-top:16px}.queue .hv-note{grid-column:1/-1;font-style:normal;text-transform:none;letter-spacing:0;white-space:normal;color:var(--tx2);font-size:12px;line-height:1.45;padding:2px 0 4px}</style>
 </head>
 <body class="boot">
 <a class="skip" href="#main">Skip to main content</a>
@@ -187,11 +187,15 @@
 
 <!-- CITERAG -->
 <section class="sec" id="citerag" aria-labelledby="citerag-h">
-  <div class="sec-h"><p class="num mono">AI /</p><h2 id="citerag-h">Open-source project</h2><p class="sec-s mono">GITHUB / NEON SENTINEL · CITERAG</p></div>
+  <div class="sec-h"><p class="num mono">AI /</p><h2 id="citerag-h">Open-source projects</h2><p class="sec-s mono">GITHUB / NEON SENTINEL · CITERAG</p></div>
+  <span id="neon-sentinel" class="sn-anchor" aria-hidden="true"></span>
   <article class="panel p-citerag p-sentinel reveal" id="sentinel">
     <div class="ph mono"><span data-scramble>NEON SENTINEL / AI AGENT SAFETY GATE</span><span class="ok">GITHUB · V0.12.0</span></div>
     <div class="cr-body sn-body">
-      <div class="cr-r">
+      <div class="cr-l">
+        <a href="https://github.com/neon-app-studio/neon-sentinel"><img src="/assets/img/sentinel/demo-900.webp" width="900" height="1290" alt="Neon Sentinel terminal: the public demo allows a normal file read and denies a post to a host not on the allow list, the audit log check passes and rejects a log copy with one byte changed, replay blocks 99 of 99 forbidden calls and allows 34 of 34 legitimate calls, and pytest reports 161 passed" loading="lazy"></a>
+      </div>
+      <div class="cr-r sn-r">
         <div class="app-id"><div><h3>Neon Sentinel: a safety gate for AI agents</h3><p>It sits between an AI agent and its tools. A written policy is checked before every tool call runs, so anything outside the task is blocked.</p></div></div>
         <ul class="kv mono">
           <li><span>Policy gate</span><b>Deterministic, checks every tool call</b></li>
@@ -199,8 +203,6 @@
           <li><span>Approvals</span><b>Single-use, tied to one exact action</b></li>
           <li><span>Audit log</span><b>Tamper-evident hash chain</b></li>
         </ul>
-      </div>
-      <div class="cr-r">
         <ul class="kv mono">
           <li><span>Forbidden actions blocked</span><b>99 / 99</b></li>
           <li><span>Normal actions allowed</span><b>34 / 34</b></li>
