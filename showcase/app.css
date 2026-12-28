@@ -374,3 +374,40 @@ body.listen-open{position:fixed;left:0;right:0;width:100%}
 @media (max-width:1000px){.cr-body{grid-template-columns:1fr}}
 .p-citerag > p.cr-why{margin:0;padding:16px var(--pad) 0;color:var(--tx);font-size:clamp(15px,14px + .3vw,17px);line-height:1.55}
 .p-citerag > p.cr-rag{margin:0;padding:8px var(--pad) 16px;border-bottom:1px solid var(--line);color:var(--tx2);font-size:14.5px;line-height:1.55}
+
+/* COS-211: Weight Pages now card, Koi Cannon, newsletter and Sheen */
+.p-weight .wp-l a{background:#054457;border-radius:var(--r)}
+.now-also{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.now-also a{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line2);border-radius:var(--r);padding:14px 16px;text-decoration:none;background:rgba(6,12,15,.92);min-height:44px}
+.now-also a:hover,.now-also a:focus-visible{border-color:var(--cy)}
+.now-also span{color:var(--tx3);font-size:12px}
+.now-also b{font-size:15px;font-weight:600;color:var(--tx);font-family:var(--sans)}
+.now-also em{font-style:normal;color:var(--tx2);font-size:12px}
+.g-apps{grid-template-areas:"e h" "k k" "n n"}
+.p-koi{grid-area:k}
+.koi-body{display:grid;grid-template-columns:7fr 5fr;gap:28px;align-items:center}
+.koi-id .links{margin-top:16px}
+.p-koi .kv,.p-news .kv,.p-sheen .kv{margin-top:14px}
+.g-also{grid-template-columns:1fr 1fr}
+.sheen-id{display:flex;gap:18px;align-items:center}
+.sheen-id img{width:96px;height:96px;border-radius:50%;flex:none}
+.p-news .links,.p-sheen .links{margin-top:16px}
+.p-weight .kv li{gap:16px}
+@media (max-width:1000px){
+  .g-apps{grid-template-areas:"e" "h" "k" "n"}
+  .koi-body{grid-template-columns:1fr}
+  .g-also{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .now-also{grid-template-columns:1fr}
+  .sheen-id{align-items:flex-start}
+  .sheen-id img{width:72px;height:72px}
+  .p-weight .kv li{flex-direction:column;align-items:flex-start;gap:3px}
+  .p-weight .kv b{text-align:left}
+}
+@media (max-width:640px){
+  .p-koi .kv li{flex-direction:column;align-items:flex-start;gap:3px}
+  .p-koi .kv b{text-align:left}
+  .p-weight .ph{flex-wrap:wrap;row-gap:4px}
+  .p-weight .ph>span{white-space:nowrap}
+}
