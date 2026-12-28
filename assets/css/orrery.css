@@ -1,5 +1,5 @@
 /* Neon Orbital orrery hero */
-.orr{height:240vh;position:relative;margin-top:calc(-1 * var(--hdr-h,64px))}
+.orr{height:165vh;position:relative;margin-top:calc(-1 * var(--hdr-h,64px))}
 .orr-pin{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto auto auto;align-content:space-evenly;padding:calc(var(--hdr-h,64px) + 4px) var(--gut) 12px;max-width:var(--max,1320px);margin:0 auto}
 .orr-eb{font:500 .66rem/1.2 var(--serif);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);display:flex;align-items:center;gap:12px;margin:0}
 .orr-eb::before{content:"";width:28px;height:1px;background:#a9864c}
